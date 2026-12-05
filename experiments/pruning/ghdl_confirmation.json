@@ -1,0 +1,20 @@
+[
+  {
+    "variant": "svdrop50",
+    "k": 60,
+    "m": 50,
+    "rc": 0,
+    "latency_mean": 681,
+    "formula_cycles_B": 623,
+    "console": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\experiments\\pruning\\ghdl_variants\\svdrop50\\ghdl_console.txt"
+  },
+  {
+    "variant": "features30",
+    "k": 30,
+    "m": 60,
+    "rc": 0,
+    "latency_mean": 451,
+    "formula_cycles_B": 423,
+    "console": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\experiments\\pruning\\ghdl_variants\\features30\\ghdl_console.txt"
+  }
+]

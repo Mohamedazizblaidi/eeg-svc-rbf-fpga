@@ -1,0 +1,5 @@
+variant,k,m,lanes,simple_formula,measured,measured_minus_simple,corrected_formula,corrected_matches
+svdrop50,60,50,8,623,681,58,681,True
+features30,30,60,8,423,451,28,451,True
+deployed_B,60,60,8,723,781,58,781,True
+deployed_A,60,60,1,3843,3901,58,3901,True

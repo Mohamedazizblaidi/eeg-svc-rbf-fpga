@@ -1,0 +1,57 @@
+project: eeg_adhd_subject_level
+created: 2026-11-22
+seed: 42
+
+dataset:
+  path: ../Dataset/adhdata.csv
+  sha256: C9A7262CEFC70688247DB248A2DEFEE3C63AB3E3C2AD0E3189C394CAF2281D73
+  rows: 2166383
+  subjects: 121
+  sampling_rate_hz: 128
+  montage: 10-20 (A1/A2 earlobe reference)
+  task: visual attention (count cartoon characters)
+  channel_alias_map: {T3: T7, T4: T8, T5: P7, T6: P8}
+  unit_of_amplitude: UNKNOWN (scale-invariant features used)
+
+assessment:
+  verdict: CONDITIONALLY READY
+  source: ../dataset_assessment/README.md
+  analysis_unit: subject (one row per ID)
+  excluded_from_features: [ID, row_index, n_samples, duration_sec]
+  forbidden: [random_row_split, row_level_classification, test_used_for_selection]
+
+split:
+  strategy: subject-level stratified holdout
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  cv_outer: StratifiedGroupKFold(5, shuffle=True)
+  cv_inner: StratifiedGroupKFold(3, shuffle=True)
+
+feature_sets:
+  primary: 38    # log_std, acf1 per channel
+  compact: 95    # + mobility, rel_alpha, spectral_entropy per channel (+globals)
+  rich: 380      # all engineered statistics
+
+primary_metric: balanced_accuracy
+secondary_metrics: [roc_auc, f1, precision, recall, mcc, log_loss, brier]
+
+models:
+  - DummyClassifier(most_frequent)
+  - LogisticRegression(L2)
+  - LogisticRegression(L1)
+  - LDA
+  - QDA
+  - GaussianNB
+  - KNN
+  - DecisionTree
+  - RandomForest
+  - ExtraTrees
+  - GradientBoosting
+  - HistGradientBoosting
+  - AdaBoost
+  - LinearSVC
+  - SVC(RBF)
+  - XGBoost
+  - LightGBM
+  - CatBoost

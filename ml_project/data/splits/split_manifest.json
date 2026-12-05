@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "strategy": "subject-level stratified 70/15/15 (each ID appears in exactly one split)",
+  "grouping": "ID (also used as groups in StratifiedGroupKFold)",
+  "counts": {
+    "train": 84,
+    "validation": 18,
+    "test": 19
+  },
+  "class_counts": {
+    "train": {
+      "ADHD": 42,
+      "Control": 42
+    },
+    "validation": {
+      "ADHD": 9,
+      "Control": 9
+    },
+    "test": {
+      "ADHD": 10,
+      "Control": 9
+    }
+  },
+  "test_ids": [
+    "v110",
+    "v112",
+    "v113",
+    "v114",
+    "v123",
+    "v133",
+    "v151",
+    "v204",
+    "v206",
+    "v215",
+    "v22p",
+    "v238",
+    "v250",
+    "v288",
+    "v28p",
+    "v32p",
+    "v35p",
+    "v44p",
+    "v56p"
+  ],
+  "notes": "Test IDs frozen before any model fitting. Never used for selection or tuning."
+}

@@ -1,0 +1,97 @@
+{
+  "float": {
+    "auroc": 0.7333333333333333,
+    "sensitivity": 0.7,
+    "specificity": 0.7777777777777778,
+    "auroc_ci95": [
+      0.47777777777777775,
+      0.9359374999999998
+    ],
+    "sensitivity_ci95": [
+      0.375,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.5,
+      1.0
+    ]
+  },
+  "fixed": {
+    "auroc": 0.7444444444444445,
+    "sensitivity": 0.7,
+    "specificity": 0.7777777777777778,
+    "accuracy": 0.7368421052631579,
+    "auroc_ci95": [
+      0.48888888888888893,
+      0.9444444444444444
+    ],
+    "sensitivity_ci95": [
+      0.375,
+      1.0
+    ],
+    "specificity_ci95": [
+      0.5,
+      1.0
+    ]
+  },
+  "cv_folds": {
+    "source": "experiments/repeated_selection_predictions.npz (same workspace, 5x5 grouped CV, 102 subjects train+validation)",
+    "note": "reporting only; no tuning on test subjects",
+    "folds": [
+      {
+        "repeat": 0,
+        "auroc": 0.8546712802768165,
+        "sensitivity": 0.803921568627451,
+        "specificity": 0.8431372549019608
+      },
+      {
+        "repeat": 1,
+        "auroc": 0.8269896193771626,
+        "sensitivity": 0.7058823529411765,
+        "specificity": 0.7647058823529411
+      },
+      {
+        "repeat": 2,
+        "auroc": 0.8492887351018839,
+        "sensitivity": 0.7843137254901961,
+        "specificity": 0.7450980392156863
+      },
+      {
+        "repeat": 3,
+        "auroc": 0.8569780853517877,
+        "sensitivity": 0.8235294117647058,
+        "specificity": 0.7843137254901961
+      },
+      {
+        "repeat": 4,
+        "auroc": 0.8262206843521722,
+        "sensitivity": 0.7450980392156863,
+        "specificity": 0.7843137254901961
+      }
+    ],
+    "auroc_mean": 0.8428296808919645,
+    "auroc_sd": 0.013482481380578922,
+    "sensitivity_mean": 0.7725490196078431,
+    "specificity_mean": 0.7843137254901961
+  },
+  "fidelity": {
+    "n_vectors": 2146,
+    "max_abs_decision_error": 0.023603731589429522,
+    "mean_abs_decision_error": 0.005848589993923842,
+    "decision_flips": 0,
+    "t_star": -0.04853233362199296,
+    "threshold_q": -814237
+  },
+  "storage": {
+    "float64_joblib_bytes": 47581,
+    "sv_bytes": 7200,
+    "dual_bytes": 120,
+    "mean_bytes": 180,
+    "inv_scale_bytes": 180,
+    "exp_lut_bytes": 4355,
+    "intercept_bytes": 8,
+    "threshold_bytes": 8,
+    "fixed_total_bytes": 12051,
+    "reduction_pct": 74.67266345810302
+  }
+}

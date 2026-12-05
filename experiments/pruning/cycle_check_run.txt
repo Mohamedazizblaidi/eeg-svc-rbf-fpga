@@ -1,0 +1,5 @@
+{"variant": "svdrop50", "k": 60, "m": 50, "lanes": 8, "simple_formula": 623, "measured": 681, "measured_minus_simple": 58, "corrected_formula": 681, "corrected_matches": true}
+{"variant": "features30", "k": 30, "m": 60, "lanes": 8, "simple_formula": 423, "measured": 451, "measured_minus_simple": 28, "corrected_formula": 451, "corrected_matches": true}
+{"variant": "deployed_B", "k": 60, "m": 60, "lanes": 8, "simple_formula": 723, "measured": 781, "measured_minus_simple": 58, "corrected_formula": 781, "corrected_matches": true}
+{"variant": "deployed_A", "k": 60, "m": 60, "lanes": 1, "simple_formula": 3843, "measured": 3901, "measured_minus_simple": 58, "corrected_formula": 3901, "corrected_matches": true}
+ALL_CORRECTED_MATCH=True

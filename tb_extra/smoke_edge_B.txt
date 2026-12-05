@@ -1,0 +1,1 @@
+{'set': 'edge', 'lanes': 8, 'vectors': 66, 'status': 'PASS 66 0 0', 'rc': 0, 'log': 'C:\\Users\\ACER\\Downloads\\EEG ADHD\\tb_extra\\ghdl_work\\ghdl_edge_L8.log', 'stop': '1ms'}

@@ -1,0 +1,7 @@
+OOF train subjects=102 test subjects=19 threshold_real=-0.048532307
+uncalibrated_sigmoid: Brier=0.203287 ECE5=0.161329 ECE10=0.264060 acc_CI=[0.5263157894736842, 0.8947368421052632]
+platt: Brier=0.213295 ECE5=0.068952 ECE10=0.302920 acc_CI=[0.5263157894736842, 0.8947368421052632]
+isotonic: Brier=0.246781 ECE5=0.260821 ECE10=0.313453 acc_CI=[0.47368421052631576, 0.8947368421052632]
+ABSTENTION target_coverage=0.8 chosen_margin_real=0.288000 margin_q=4831838 oof_coverage=0.803922
+TEST coverage=0.894737 abstention_rate=0.105263 accuracy_on_kept=0.705882 CI=[0.4117647058823529, 0.8823529411764706]
+OUTPUTS: C:\Users\ACER\Downloads\EEG ADHD\experiments\calibration

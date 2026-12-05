@@ -1,0 +1,120 @@
+{
+  "ghdl": "C:\\tools\\bin\\ghdl.exe",
+  "toolkit": "GTKWave 3.3.116 vcd2fst in WSL2",
+  "cases": [
+    {
+      "name": "edge_allzero_B_L8",
+      "source": "edge.txt",
+      "vector_indices": [
+        0
+      ],
+      "lanes": 8,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 4290181,
+      "fst_rc": 0,
+      "fst_bytes": 144398,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "edge_selfmatch_A_L1",
+      "source": "edge.txt",
+      "vector_indices": [
+        2
+      ],
+      "lanes": 1,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 3206732,
+      "fst_rc": 0,
+      "fst_bytes": 150356,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "edge_selfmatch_B_L8",
+      "source": "edge.txt",
+      "vector_indices": [
+        2
+      ],
+      "lanes": 8,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 4319811,
+      "fst_rc": 0,
+      "fst_bytes": 145807,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "random_A_L1",
+      "source": "random5000.txt",
+      "vector_indices": [
+        0
+      ],
+      "lanes": 1,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 3194787,
+      "fst_rc": 0,
+      "fst_bytes": 149972,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "random_B_L8",
+      "source": "random5000.txt",
+      "vector_indices": [
+        0
+      ],
+      "lanes": 8,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 4311151,
+      "fst_rc": 0,
+      "fst_bytes": 145479,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "saturation_B_L8",
+      "source": "sat1000.txt",
+      "vector_indices": [
+        0
+      ],
+      "lanes": 8,
+      "vectors": 1,
+      "stop_us": 200,
+      "status": "PASS 1 0 0",
+      "rc": 0,
+      "vcd_bytes": 4306987,
+      "fst_rc": 0,
+      "fst_bytes": 144848,
+      "vcd_deleted_after_conversion": true
+    },
+    {
+      "name": "multivector_B_L8",
+      "source": "edge.txt",
+      "vector_indices": [
+        0,
+        1,
+        2
+      ],
+      "lanes": 8,
+      "vectors": 3,
+      "stop_us": 500,
+      "status": "PASS 3 0 0",
+      "rc": 0,
+      "vcd_bytes": 11109232,
+      "fst_rc": 0,
+      "fst_bytes": 353278,
+      "vcd_deleted_after_conversion": true
+    }
+  ]
+}

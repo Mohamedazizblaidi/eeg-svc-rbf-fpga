@@ -1,0 +1,13 @@
+{
+  "project": "eeg_adhd_subject_level",
+  "seed": 42,
+  "model": "SVC_RBF|rich",
+  "hyperparameters": {
+    "model__C": 31.428808908401084,
+    "model__gamma": 0.004335281794951566
+  },
+  "target": "Class (ADHD=1)",
+  "metric_primary": "balanced_accuracy",
+  "split": "subject-level 70/15/15",
+  "cv": "StratifiedGroupKFold"
+}

@@ -1,0 +1,9 @@
+{
+  "DESIGN_NAME": "adhd_svc_asic",
+  "VERILOG_FILES": [
+    "dir::asic/build/adhd_svc_asic_netlist.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "DESIGN_IS_CORE": true
+}

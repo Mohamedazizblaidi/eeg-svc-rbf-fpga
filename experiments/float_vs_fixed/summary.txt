@@ -1,0 +1,12 @@
+DEPLOYED-CONFIG CHECK: subjects=121 mismatches_vs_golden=0
+GENERATED LUT depth=2049 mismatches_vs_exported=0 shift=5
+
+FLOAT VS FIXED (decision values in real units, fixed = q / 2**24)
+  trainval: n=102 agreement=102/102 mean_abs_error=0.006560801 max_abs_error=0.021937334
+  test: n=19 agreement=19/19 mean_abs_error=0.005941822 max_abs_error=0.016534455
+  TEST float: AUC=0.733333 CI=[0.47777777777777775, 0.9359374999999998] BAcc=0.738889 CI=[0.5178273809523809, 0.9166666666666667]
+  TEST fixed: AUC=0.744444 CI=[0.48888888888888893, 0.9444444444444444] BAcc=0.738889 CI=[0.5178273809523809, 0.9166666666666667]
+
+CONFIGS EVALUATED (train+validation only): 89
+RESULTS: C:\Users\ACER\Downloads\EEG ADHD\experiments\float_vs_fixed\results.csv
+PAPER TABLE: C:\Users\ACER\Downloads\EEG ADHD\experiments\float_vs_fixed\paper_table.md

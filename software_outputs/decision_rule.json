@@ -1,0 +1,12 @@
+{
+  "rule_used_in_software": "predict_proba(); predicted = ADHD if p_ADHD>=0.5",
+  "equivalent_decision_threshold": -0.04853233362199296,
+  "decision_bit_rule": "decision_value > t*",
+  "closed_form_sigmoid": "1/(1+exp(A*f+B)); approximate because libsvm fits sigmoid on internal CV folds",
+  "max_abs_closed_form_p_error": 0.03371125093723393,
+  "reproduced_predicted_fraction": 1.0,
+  "svc_predict_agreement": 1.0,
+  "predict_vs_softmax_disagreement_subjects_all": [],
+  "hardware_bit_vs_software_disagreement_subjects_all": [],
+  "hardware_bit_vs_software_disagreement_subjects_test": []
+}

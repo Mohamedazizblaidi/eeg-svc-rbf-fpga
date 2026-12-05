@@ -1,0 +1,67 @@
+{
+  "n_features": 60,
+  "n_sv": 60,
+  "raw_bits": 24,
+  "raw_frac": 14,
+  "inv_bits": 24,
+  "inv_frac": 12,
+  "scaled_bits": 16,
+  "scaled_frac": 11,
+  "shift_scaled": 15,
+  "d2_bits": 40,
+  "d2_frac": 22,
+  "gamma_mult": 4546,
+  "shift_t": 30,
+  "t_bits": 17,
+  "t_frac": 12,
+  "lut_depth": 2049,
+  "lut_bits": 17,
+  "lut_frac": 16,
+  "lut_shift": 5,
+  "lut_mask": 31,
+  "lut_max_index_q": 65504,
+  "kernel_one": 65536,
+  "dual_bits": 16,
+  "dual_frac": 8,
+  "acc_bits": 48,
+  "acc_frac": 24,
+  "ranges_train_only": {
+    "raw_selected": {
+      "min": -0.7359498745893986,
+      "max": 50.0
+    },
+    "scaled_feature": {
+      "min": -4.270503828826973,
+      "max": 4.75647873910224
+    },
+    "d2": {
+      "min": 0.0,
+      "max": 755.2959698267223
+    },
+    "t": {
+      "min": 0.0,
+      "max": 3.274420867790077
+    },
+    "kernel": {
+      "min": 0.03783877653937638,
+      "max": 1.0
+    },
+    "dual": {
+      "min": -31.428808908401084,
+      "max": 31.428808908401084
+    },
+    "partial_sum": {
+      "min": -2.1835083087037184,
+      "max": 4.635161602618375
+    },
+    "decision": {
+      "min": -4.015494072093678,
+      "max": 2.8031758392283295
+    }
+  },
+  "rounding": "arithmetic floor right shift; explicit +(1<<(s-1)) before shift for rounding-to-nearest",
+  "saturation": "two-sided clamp to signed two's-complement range of declared width",
+  "scaler_folding": "NOT folded: algebraically exact in real arithmetic, but kept as explicit stage so exported mean/inv_scale .mem files map directly to the fitted pipeline and scaler bit widths remain sweepable; avoids double-rounding ambiguity",
+  "intercept_q": -30735621,
+  "threshold_q": -814237
+}

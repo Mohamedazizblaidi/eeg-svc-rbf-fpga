@@ -1,0 +1,16 @@
+# Yosys command script: GHDL netlist -> SKY130 standard-cell netlist.
+# Replace <SKY130_LIB> with the absolute path to, for example:
+#   sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+# Requires the SKY130 PDK. Prefer using the driver:
+#   python asic/flow/run_yosys.py --mode sky130 --pdk-lib "<path-to-lib>"
+
+read_verilog -sv hw/build/ghdl/netlist_L8.v
+hierarchy -check -top svc_rbf_infer
+proc
+opt_clean -purge
+synth -top svc_rbf_infer -noabc
+dfflibmap -liberty <SKY130_LIB>
+abc       -liberty <SKY130_LIB>
+opt_clean -purge
+stat -liberty <SKY130_LIB>
+write_verilog -noattr asic/build/svc_rbf_infer_sky130.v

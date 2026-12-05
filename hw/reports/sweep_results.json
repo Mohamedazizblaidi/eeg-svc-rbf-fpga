@@ -1,0 +1,418 @@
+{
+  "criteria": {
+    "cv_auroc_drop_gt": 0.02,
+    "sensitivity_drop_gt": 0.03,
+    "decision_flip_rate_gt": 0.01,
+    "size_reduction_target_pct": 70.0
+  },
+  "notes": "Baseline = deployed original SVC (k=60, no pruning, FP64, LUT 2049/interp/17-bit). Any derived variant violating a criterion is marked UNACCEPTABLE and is never used as the final configuration. Derived variants never replace the original model in main results.",
+  "t_star": -0.04853233362199296,
+  "baseline": {
+    "cv_auroc": 0.8927335640138409,
+    "cv_sensitivity": 0.7647058823529411,
+    "test_auroc": 0.7333333333333333,
+    "test_auroc_ci95": [
+      0.4772727272727273,
+      0.9432133838383838
+    ],
+    "n_sv": 60
+  },
+  "feature_sweep": [
+    {
+      "k": 60,
+      "cv_auroc": 0.8927335640138409,
+      "delta_auroc": 0.0,
+      "cv_sensitivity": 0.7647058823529411,
+      "delta_sensitivity": 0.0,
+      "mean_n_sv": 48.8,
+      "unacceptable": false
+    },
+    {
+      "k": 40,
+      "cv_auroc": 0.8562091503267975,
+      "delta_auroc": -0.0365244136870434,
+      "cv_sensitivity": 0.803921568627451,
+      "delta_sensitivity": 0.03921568627450989,
+      "mean_n_sv": 48.8,
+      "unacceptable": true
+    },
+    {
+      "k": 30,
+      "cv_auroc": 0.8262206843521722,
+      "delta_auroc": -0.06651287966166863,
+      "cv_sensitivity": 0.7647058823529411,
+      "delta_sensitivity": 0.0,
+      "mean_n_sv": 46.0,
+      "unacceptable": true
+    },
+    {
+      "k": 20,
+      "cv_auroc": 0.8089196462898885,
+      "delta_auroc": -0.0838139177239523,
+      "cv_sensitivity": 0.7450980392156863,
+      "delta_sensitivity": -0.019607843137254832,
+      "mean_n_sv": 46.0,
+      "unacceptable": true
+    },
+    {
+      "k": 10,
+      "cv_auroc": 0.7908496732026145,
+      "delta_auroc": -0.1018838908112264,
+      "cv_sensitivity": 0.7450980392156863,
+      "delta_sensitivity": -0.019607843137254832,
+      "mean_n_sv": 46.2,
+      "unacceptable": true
+    }
+  ],
+  "pruning_sweep": [
+    {
+      "prune_frac": 0.0,
+      "cv_auroc": 0.8927335640138409,
+      "delta_auroc": 0.0,
+      "cv_sensitivity": 0.7647058823529411,
+      "test_flip_rate": 0.0,
+      "n_sv": 60,
+      "unacceptable": false
+    },
+    {
+      "prune_frac": 0.1,
+      "cv_auroc": 0.7547097270280662,
+      "delta_auroc": -0.1380238369857747,
+      "cv_sensitivity": 0.7254901960784313,
+      "test_flip_rate": 0.15789473684210525,
+      "n_sv": 54,
+      "unacceptable": true
+    },
+    {
+      "prune_frac": 0.25,
+      "cv_auroc": 0.42675893886966554,
+      "delta_auroc": -0.4659746251441753,
+      "cv_sensitivity": 0.39215686274509803,
+      "test_flip_rate": 0.631578947368421,
+      "n_sv": 45,
+      "unacceptable": true
+    },
+    {
+      "prune_frac": 0.4,
+      "cv_auroc": 0.2591311034217609,
+      "delta_auroc": -0.63360246059208,
+      "cv_sensitivity": 0.27450980392156865,
+      "test_flip_rate": 0.8421052631578947,
+      "n_sv": 36,
+      "unacceptable": true
+    },
+    {
+      "prune_frac": 0.5,
+      "cv_auroc": 0.21953094963475586,
+      "delta_auroc": -0.673202614379085,
+      "cv_sensitivity": 0.27450980392156865,
+      "test_flip_rate": 0.6842105263157895,
+      "n_sv": 30,
+      "unacceptable": true
+    }
+  ],
+  "bitwidth_sweep": [
+    {
+      "bits": 64,
+      "max_abs_decision_error": 0.0,
+      "test_flip_rate": 0.0,
+      "unacceptable": false
+    },
+    {
+      "bits": 16,
+      "max_abs_decision_error": 0.003965378221834737,
+      "test_flip_rate": 0.0,
+      "unacceptable": false
+    },
+    {
+      "bits": 12,
+      "max_abs_decision_error": 0.079185974688055,
+      "test_flip_rate": 0.0,
+      "unacceptable": false
+    },
+    {
+      "bits": 10,
+      "max_abs_decision_error": 0.6617767173435039,
+      "test_flip_rate": 0.10526315789473684,
+      "unacceptable": true
+    },
+    {
+      "bits": 8,
+      "max_abs_decision_error": 1.7497688683544905,
+      "test_flip_rate": 0.15789473684210525,
+      "unacceptable": true
+    }
+  ],
+  "lut_sweep": [
+    {
+      "lut_depth": 128,
+      "interpolate": false,
+      "out_bits": 12,
+      "max_abs_decision_error": 5.489206996394101,
+      "test_flip_rate": 0.3157894736842105,
+      "unacceptable": true,
+      "lut_bytes": 192.0
+    },
+    {
+      "lut_depth": 128,
+      "interpolate": false,
+      "out_bits": 16,
+      "max_abs_decision_error": 5.495917858661086,
+      "test_flip_rate": 0.3157894736842105,
+      "unacceptable": true,
+      "lut_bytes": 256.0
+    },
+    {
+      "lut_depth": 128,
+      "interpolate": false,
+      "out_bits": 24,
+      "max_abs_decision_error": 5.496006801464437,
+      "test_flip_rate": 0.3157894736842105,
+      "unacceptable": true,
+      "lut_bytes": 384.0
+    },
+    {
+      "lut_depth": 128,
+      "interpolate": true,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.0754376826076868,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 192.0
+    },
+    {
+      "lut_depth": 128,
+      "interpolate": true,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.07847023755290827,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 256.0
+    },
+    {
+      "lut_depth": 128,
+      "interpolate": true,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.07848396978736538,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 384.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": false,
+      "out_bits": 12,
+      "max_abs_decision_error": 3.1460180548984717,
+      "test_flip_rate": 0.2631578947368421,
+      "unacceptable": true,
+      "lut_bytes": 384.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": false,
+      "out_bits": 16,
+      "max_abs_decision_error": 3.1589181654856966,
+      "test_flip_rate": 0.2631578947368421,
+      "unacceptable": true,
+      "lut_bytes": 512.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": false,
+      "out_bits": 24,
+      "max_abs_decision_error": 3.1589473787939846,
+      "test_flip_rate": 0.2631578947368421,
+      "unacceptable": true,
+      "lut_bytes": 768.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": true,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.025400935585108142,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 384.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": true,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.0150386272867582,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 512.0
+    },
+    {
+      "lut_depth": 256,
+      "interpolate": true,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.0149377293680093,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 768.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": false,
+      "out_bits": 12,
+      "max_abs_decision_error": 1.5173690685758665,
+      "test_flip_rate": 0.15789473684210525,
+      "unacceptable": true,
+      "lut_bytes": 768.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": false,
+      "out_bits": 16,
+      "max_abs_decision_error": 1.516852218956927,
+      "test_flip_rate": 0.15789473684210525,
+      "unacceptable": true,
+      "lut_bytes": 1024.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": false,
+      "out_bits": 24,
+      "max_abs_decision_error": 1.5174769537946107,
+      "test_flip_rate": 0.15789473684210525,
+      "unacceptable": true,
+      "lut_bytes": 1536.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": true,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.024797458824454388,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 768.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": true,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.003894519261463003,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 1024.0
+    },
+    {
+      "lut_depth": 512,
+      "interpolate": true,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.003291730100600354,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 1536.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": false,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.7422796183122244,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 1536.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": false,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.7585587118305952,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 2048.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": false,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.758451409740168,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 3072.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": true,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.014323841718402619,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 1536.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": true,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.001526427908776995,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 2048.0
+    },
+    {
+      "lut_depth": 1024,
+      "interpolate": true,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.001167639742310378,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 3072.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": false,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.2542453604194215,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 3072.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": false,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.24571182109723289,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 4096.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": false,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.2458356832697408,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 6144.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": true,
+      "out_bits": 12,
+      "max_abs_decision_error": 0.020012245663153516,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 3072.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": true,
+      "out_bits": 16,
+      "max_abs_decision_error": 0.0010720270457866832,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 4096.0
+    },
+    {
+      "lut_depth": 2048,
+      "interpolate": true,
+      "out_bits": 24,
+      "max_abs_decision_error": 0.00037049971196978504,
+      "test_flip_rate": 0.0,
+      "unacceptable": false,
+      "lut_bytes": 6144.0
+    }
+  ]
+}

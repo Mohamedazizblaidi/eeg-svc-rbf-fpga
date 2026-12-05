@@ -1,0 +1,166 @@
+{
+  "selected_features": [
+    "Fp1__log_mad",
+    "Fp1__zcr",
+    "Fp1__acf1",
+    "Fp1__acf5",
+    "Fp1__hjorth_mobility",
+    "Fp1__peak_freq",
+    "Fp1__centroid",
+    "Fp2__zcr",
+    "Fp2__acf1",
+    "F3__acf5",
+    "F3__peak_freq",
+    "C3__peak_freq",
+    "P3__log_std",
+    "P3__log_mad",
+    "P3__zcr",
+    "P3__acf5",
+    "P3__spectral_entropy",
+    "P3__peak_freq",
+    "O2__log_mad",
+    "O2__acf5",
+    "F7__log_std",
+    "F7__log_mad",
+    "F7__zcr",
+    "F7__acf5",
+    "F7__spectral_entropy",
+    "F8__zcr",
+    "F8__acf5",
+    "T7__log_std",
+    "T7__log_mad",
+    "T7__zcr",
+    "T7__acf5",
+    "T7__spectral_entropy",
+    "T8__zcr",
+    "P7__log_std",
+    "P7__log_mad",
+    "P7__zcr",
+    "P7__acf5",
+    "P7__log_total_power",
+    "P7__spectral_entropy",
+    "P7__peak_freq",
+    "P8__log_mad",
+    "Fz__log_mad",
+    "Fz__zcr",
+    "Fz__acf1",
+    "Fz__acf5",
+    "Fz__hjorth_mobility",
+    "Fz__spectral_entropy",
+    "Fz__peak_freq",
+    "Fz__centroid",
+    "Pz__log_std",
+    "Pz__log_mad",
+    "Pz__zcr",
+    "Pz__acf5",
+    "Pz__spectral_entropy",
+    "GLOBAL__acf5",
+    "GLOBAL__log_mad",
+    "GLOBAL__log_std",
+    "GLOBAL__peak_freq",
+    "GLOBAL__spectral_entropy",
+    "GLOBAL__zcr"
+  ],
+  "top_permutation": [
+    {
+      "feature": "Fp1__log_std",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__log_mad",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__skew",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__kurtosis",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__zcr",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__acf1",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__acf2",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__acf5",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__hjorth_mobility",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__hjorth_complexity",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__rel_delta",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__rel_theta",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__rel_alpha",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__rel_beta",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__rel_gamma",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__log_total_power",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__spectral_entropy",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp1__peak_freq",
+      "importance": 0.005555555555555558,
+      "std": 0.016666666666666673
+    },
+    {
+      "feature": "Fp1__centroid",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Fp2__log_std",
+      "importance": 0.0,
+      "std": 0.0
+    }
+  ]
+}

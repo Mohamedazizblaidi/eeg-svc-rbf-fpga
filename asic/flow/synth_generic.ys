@@ -1,0 +1,14 @@
+# Yosys command script: GHDL netlist -> generic gate-level netlist.
+# Run from the project root with:  yowasp-yosys -s asic/flow/synth_generic.ys
+# The driver asic/flow/run_yosys.py generates an equivalent script with
+# absolute paths and also captures the log.
+
+read_verilog -sv hw/build/ghdl/netlist_L8.v
+hierarchy -check -top svc_rbf_infer
+proc
+opt_clean -purge
+synth -top svc_rbf_infer -noabc
+opt_clean -purge
+stat
+write_verilog -noattr asic/build/svc_rbf_infer_generic.v
+write_json      asic/build/svc_rbf_infer_generic.json

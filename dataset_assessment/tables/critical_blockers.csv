@@ -1,0 +1,9 @@
+rank,blocker,severity,evidence,why_it_matters
+1,Unusable target semantics / independence,Critical,Class is subject-level but repeated on 2.16M time-point rows; lag-1 autocorrelation 0.6-0.97.,Random row split leaks subject and inflates performance; row-level prediction is not a valid clinical task.
+2,No metadata or data dictionary,Critical,"Units, band, sampling rate, montage reference, preprocessing, collection period, demographics all absent.","Cannot interpret features, validate measurements, or assess representativeness/confounds."
+3,ID encodes cohort/class,High,ID numbers 1-25 all ADHD; 51-150 nearly all Control; 176-275 mostly ADHD; 301+ all Control.,ID used as feature would produce spurious performance; must be dropped and group splitting enforced.
+4,Acquisition confound cannot be excluded,High,Subject-level variance d≈-0.51 and lag-1 d≈+0.55 across nearly all channels; no site/device metadata.,Signal may reflect recording/filtering differences rather than ADHD physiology.
+5,Small independent sample,High,121 subjects for 19+ engineered features (~6.4/feature); no external cohort.,"Overfitting, unstable feature selection, wide confidence intervals, no external validation."
+6,Extreme outliers / quantization,Medium,"Max values up to 13,813 vs p99 ≈ 965; 89% of value-grid steps ≈ 35; 18 rows with |value|>5000.",Scale/artifacts may distort distance-based or tree-based learners; needs domain validation.
+7,Unequal rows per subject,Medium,"ADHD median 18,389 rows vs Control 15,629; max 43,252 vs 25,985.",Row-level weighting over-represents some ADHD subjects; class prevalence is not population prevalence.
+8,No external validation set,Medium,"Single source, no site/device variation documented.",Cannot establish transportability or clinical relevance.

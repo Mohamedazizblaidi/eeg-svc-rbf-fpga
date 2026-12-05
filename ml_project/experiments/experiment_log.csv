@@ -1,0 +1,72 @@
+experiment_id,timestamp,stage,model,features,preprocessing,hyperparameters,cv_score,validation_score,test_score,training_time,notes
+bench_000,2026-11-22,benchmark,Dummy_stratified,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.5476190476190477,,,0.1129636764526367,
+bench_001,2026-11-22,benchmark,LogReg_L2,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095237,,,0.1800086498260498,
+bench_002,2026-11-22,benchmark,LogReg_L1,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.0870923995971679,
+bench_003,2026-11-22,benchmark,LDA,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,0.1212744712829589,
+bench_004,2026-11-22,benchmark,QDA,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,0.0839855670928955,
+bench_005,2026-11-22,benchmark,GaussianNB,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.75,,,0.075747013092041,
+bench_006,2026-11-22,benchmark,KNN_5,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7380952380952381,,,1.9334540367126465,
+bench_007,2026-11-22,benchmark,DecisionTree,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.6785714285714286,,,0.0974900722503662,
+bench_008,2026-11-22,benchmark,RandomForest,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095237,,,5.001784324645996,
+bench_009,2026-11-22,benchmark,ExtraTrees,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,3.852999687194824,
+bench_010,2026-11-22,benchmark,GradientBoosting,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.75,,,1.9860680103302,
+bench_011,2026-11-22,benchmark,HistGradientBoosting,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,0.7004849910736084,
+bench_012,2026-11-22,benchmark,AdaBoost,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.75,,,2.770736694335937,
+bench_013,2026-11-22,benchmark,LinearSVC,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7857142857142857,,,0.251589298248291,
+bench_014,2026-11-22,benchmark,SVC_RBF,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,0.1295709609985351,
+bench_015,2026-11-22,benchmark,SVC_poly,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.6190476190476191,,,0.1078836917877197,
+bench_016,2026-11-22,benchmark,XGBoost,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7976190476190477,,,0.7774348258972168,
+bench_017,2026-11-22,benchmark,LightGBM,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,0.8353562355041504,
+bench_018,2026-11-22,benchmark,CatBoost,primary,StandardScaler(+SelectKBest60 for rich),defaults,0.7976190476190477,,,5.418823719024658,
+bench_019,2026-11-22,benchmark,Dummy_stratified,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.5476190476190477,,,0.0900540351867675,
+bench_020,2026-11-22,benchmark,LogReg_L2,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,0.1928310394287109,
+bench_021,2026-11-22,benchmark,LogReg_L1,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.0960180759429931,
+bench_022,2026-11-22,benchmark,LDA,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7380952380952381,,,0.1609687805175781,
+bench_023,2026-11-22,benchmark,QDA,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.6785714285714286,,,0.1151962280273437,
+bench_024,2026-11-22,benchmark,GaussianNB,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,0.0945577621459961,
+bench_025,2026-11-22,benchmark,KNN_5,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.1108362674713134,
+bench_026,2026-11-22,benchmark,DecisionTree,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7023809523809523,,,0.1320064067840576,
+bench_027,2026-11-22,benchmark,RandomForest,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7857142857142857,,,5.45045280456543,
+bench_028,2026-11-22,benchmark,ExtraTrees,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,3.850328683853149,
+bench_029,2026-11-22,benchmark,GradientBoosting,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7261904761904762,,,2.891261577606201,
+bench_030,2026-11-22,benchmark,HistGradientBoosting,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7142857142857143,,,0.8424463272094727,
+bench_031,2026-11-22,benchmark,AdaBoost,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.75,,,3.2178328037261963,
+bench_032,2026-11-22,benchmark,LinearSVC,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095237,,,0.2460963726043701,
+bench_033,2026-11-22,benchmark,SVC_RBF,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,0.1423201560974121,
+bench_034,2026-11-22,benchmark,SVC_poly,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.6904761904761905,,,0.1075601577758789,
+bench_035,2026-11-22,benchmark,XGBoost,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7380952380952381,,,0.8627586364746094,
+bench_036,2026-11-22,benchmark,LightGBM,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.6201059818267822,
+bench_037,2026-11-22,benchmark,CatBoost,compact,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,6.925437927246094,
+bench_038,2026-11-22,benchmark,Dummy_stratified,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.5476190476190477,,,0.1146700382232666,
+bench_039,2026-11-22,benchmark,LogReg_L2,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.8333333333333334,,,0.1804749965667724,
+bench_040,2026-11-22,benchmark,LogReg_L1,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.1346726417541504,
+bench_041,2026-11-22,benchmark,LDA,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.1615176200866699,
+bench_042,2026-11-22,benchmark,QDA,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,0.1050140857696533,
+bench_043,2026-11-22,benchmark,GaussianNB,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7857142857142858,,,0.0988616943359375,
+bench_044,2026-11-22,benchmark,KNN_5,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7619047619047619,,,0.1250383853912353,
+bench_045,2026-11-22,benchmark,DecisionTree,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.6666666666666667,,,0.0962667465209961,
+bench_046,2026-11-22,benchmark,RandomForest,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7976190476190477,,,5.969868421554565,
+bench_047,2026-11-22,benchmark,ExtraTrees,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095238,,,4.170957565307617,
+bench_048,2026-11-22,benchmark,GradientBoosting,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7857142857142857,,,2.3702380657196045,
+bench_049,2026-11-22,benchmark,HistGradientBoosting,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.75,,,0.97101092338562,
+bench_050,2026-11-22,benchmark,AdaBoost,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7976190476190477,,,3.307658672332764,
+bench_051,2026-11-22,benchmark,LinearSVC,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.2475783824920654,
+bench_052,2026-11-22,benchmark,SVC_RBF,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.8095238095238095,,,0.1125605106353759,
+bench_053,2026-11-22,benchmark,SVC_poly,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7261904761904762,,,0.1075034141540527,
+bench_054,2026-11-22,benchmark,XGBoost,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7738095238095237,,,0.7955610752105713,
+bench_055,2026-11-22,benchmark,LightGBM,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7380952380952381,,,0.604034423828125,
+bench_056,2026-11-22,benchmark,CatBoost,rich,StandardScaler(+SelectKBest60 for rich),defaults,0.7976190476190477,,,4.748208522796631,
+tune_000,2026-11-22,nested_tuning,LogReg_L2,rich,pipeline-internal,{'model__C': '0.31489116479568624'},0.8095238095238095,0.6111111111111112,,8.0,nested StratifiedGroupKFold 5x3
+tune_001,2026-11-22,nested_tuning,LogReg_L1,compact,pipeline-internal,{'model__C': '0.6358358856676253'},0.7976190476190477,0.5555555555555556,,0.8,nested StratifiedGroupKFold 5x3
+tune_002,2026-11-22,nested_tuning,LinearSVC,rich,pipeline-internal,{'model__estimator__C': '0.8471801418819978'},0.7857142857142858,0.5,,2.1,nested StratifiedGroupKFold 5x3
+tune_003,2026-11-22,nested_tuning,SVC_RBF,rich,pipeline-internal,"{'model__C': '31.428808908401084', 'model__gamma': '0.004335281794951566'}",0.7619047619047619,0.6666666666666666,,1.1,nested StratifiedGroupKFold 5x3
+tune_004,2026-11-22,nested_tuning,RandomForest,rich,pipeline-internal,"{'model__min_samples_leaf': '1', 'model__max_features': 'sqrt', 'model__max_depth': 'None'}",0.7976190476190477,0.5555555555555556,,51.2,nested StratifiedGroupKFold 5x3
+tune_005,2026-11-22,nested_tuning,XGBoost,primary,pipeline-internal,"{'model__subsample': '0.7', 'model__reg_lambda': '1', 'model__max_depth': '2', 'model__learning_rate': '0.1', 'model__colsample_bytree': '0.6'}",0.7857142857142857,0.6111111111111112,,4.2,nested StratifiedGroupKFold 5x3
+tune_006,2026-11-22,nested_tuning,LightGBM,compact,pipeline-internal,"{'model__reg_lambda': '1', 'model__num_leaves': '3', 'model__min_child_samples': '10', 'model__learning_rate': '0.01'}",0.7738095238095237,0.5555555555555556,,7.0,nested StratifiedGroupKFold 5x3
+tune_007,2026-11-22,nested_tuning,CatBoost,primary,pipeline-internal,"{'model__learning_rate': '0.1', 'model__l2_leaf_reg': '10', 'model__depth': '2'}",0.7976190476190477,0.5555555555555556,,29.9,nested StratifiedGroupKFold 5x3
+sel_002,2026-11-22,selection_cv,SVC_RBF,rich,pipeline-internal,tuned,0.7784313725490195,,,,5x5 repeated StratifiedGroupKFold on train+validation (102 subjects)
+sel_000,2026-11-22,selection_cv,LogReg_L2,rich,pipeline-internal,tuned,0.7686274509803921,,,,5x5 repeated StratifiedGroupKFold on train+validation (102 subjects)
+sel_003,2026-11-22,selection_cv,RandomForest,rich,pipeline-internal,tuned,0.7588235294117647,,,,5x5 repeated StratifiedGroupKFold on train+validation (102 subjects)
+sel_001,2026-11-22,selection_cv,LogReg_L1,compact,pipeline-internal,tuned,0.7431372549019608,,,,5x5 repeated StratifiedGroupKFold on train+validation (102 subjects)
+sel_004,2026-11-22,selection_cv,XGBoost,primary,pipeline-internal,tuned,0.7294117647058824,,,,5x5 repeated StratifiedGroupKFold on train+validation (102 subjects)
+final_001,2026-11-22,final_test,SVC_RBF,rich,scaler+selectk60,"{'model__C': 31.428808908401084, 'model__gamma': 0.004335281794951566}",0.778431,0.666667,0.7388888888888889,0.01671123504638672,test evaluated once; untouched until now

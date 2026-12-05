@@ -1,0 +1,18 @@
+{
+  "max_feature_diff": 65535,
+  "max_d2": 4294836225,
+  "max_s2_60_features": 257690173500,
+  "limit_s2_sat40": 549755813887,
+  "s2_sat40_reachable": false,
+  "max_t_from_max_s2": 1091006,
+  "t_sat17_limit": 65535,
+  "t_sat17_reachable": true,
+  "max_kernel": 65536,
+  "kernel_clip_limit": 65536,
+  "kernel_clip_reachable": false,
+  "max_abs_dual": 8046,
+  "max_product": 527302656,
+  "max_acc_60": 31638159360,
+  "acc_48_limit": 140737488355327,
+  "acc_48_overflow_reachable": false
+}

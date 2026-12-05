@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Tool / simulator build output
+.Xil/
+hw/build/
+xsim.dir/
+*.sim/
+ip_user_files/
+webtalk*.backup.*
+verify_setup*.backup.*
+xelab.log
+xelab.pb
+xvhdl.log
+xvhdl.pb
+
+# GHDL / verification working artifacts
+tb_extra/ghdl_work/
+tb_extra/restart_work/
+tb_extra/vectors/
+fpga_flow/build/
+fpga_flow/wave_work/
+ghdl_*.log
+*_console.txt
+output_*.txt
+out_*.txt
+status_*.txt
+sim_out*.txt
+sim_status*.txt
+*.vcd
+hw/reports/yosys_stat_*.txt
+*_synth.log
+
+# Binary experiment / model artifacts (regenerable)
+*.joblib
+*.pkl
+*.npz
+*.npy
+
+# CatBoost cache
+catboost_info/
+
+# Logs
+*.log
+*.jou
+*.pb
+
+

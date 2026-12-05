@@ -1,0 +1,19 @@
+VECTOR PROVENANCE (from hw/vectors/test_vectors.txt)
+total_vectors=2146
+  group boundary: 20
+  group edge: 3
+  group error_subject: 2
+  group perturb: 2000
+  group subj: 121
+test_subject_count=19
+test_subject_ids=v110,v112,v113,v114,v123,v133,v151,v204,v206,v215,v22p,v238,v250,v288,v28p,v32p,v35p,v44p,v56p
+vectors_derived_from_test_subjects=335
+vectors_not_derived_from_test_subjects=1811
+vectors_from_test_by_group={'subj': 19, 'perturb': 305, 'boundary': 9, 'error_subject': 2}
+vectors_from_test_ids=v22p,v28p,v32p,v35p,v204,v206,v215,v238,v250,v288,v110,v112,v113,v114,v44p,v56p,v123,v133,v151,v22p,v113,v288,v238,v32p,v250,v250,v151,v44p,v123,v123,v114,v151,v35p,v56p,v44p,v22p,v133,v28p,v113,v110,v215,v112,v204,v204,v204,v288,v44p,v238,v250,v238,v110,v250,v215,v32p,v35p,v112,v44p,v123,v110,v44p,v110,v114,v56p,v44p,v110,v35p,v32p,v133,v238,v151,v22p,v123,v22p,v250,v288,v206,v114,v28p,v123,v114,v250,v238,v110,v113,v56p,v44p,v206,v151,v56p,v113,v114,v22p,v35p,v35p,v204,v151,v288,v110,v151,v35p,v44p,v204,v133,v56p,v28p,v288,v123,v110,v238,v35p,v133,v22p,v204,v110,v151,v22p,v22p,v56p,v22p,v123,v22p,v151,v288,v114,v151,v238,v56p,v44p,v44p,v151,v133,v288,v113,v250,v238,v114,v204,v28p,v113,v32p,v113,v113,v28p,v28p,v133,v133,v110,v204,v22p,v110,v133,v151,v113,v238,v112,v238,v28p,v288,v35p,v114,v32p,v56p,v22p,v56p,v35p,v151,v28p,v250,v288,v206,v123,v113,v288,v206,v206,v112,v44p,v204,v238,v32p,v238,v112,v204,v56p,v250,v28p,v215,v32p,v250,v32p,v22p,v288,v123,v133,v114,v112,v288,v112,v44p,v204,v206,v250,v238,v206,v114,v250,v250,v113,v113,v206,v110,v204,v32p,v133,v114,v123,v250,v35p,v238,v204,v28p,v123,v22p,v110,v238,v56p,v250,v112,v206,v56p,v151,v206,v112,v44p,v204,v114,v215,v204,v44p,v22p,v206,v238,v206,v35p,v35p,v215,v133,v112,v32p,v35p,v250,v112,v204,v204,v133,v215,v133,v112,v215,v35p,v215,v151,v56p,v28p,v110,v32p,v28p,v215,v250,v28p,v204,v112,v238,v32p,v110,v32p,v114,v113,v113,v238,v22p,v114,v35p,v204,v113,v151,v114,v123,v112,v35p,v56p,v28p,v123,v56p,v204,v110,v238,v151,v151,v114,v110,v28p,v28p,v113,v215,v133,v28p,v112,v44p,v114,v114,v28p,v238,v215,v215,v206,v44p,v44p,v113,v28p,v112,v238,v215,v22p,v56p,v133,v112,v22p,v35p,v28p,v288,v110,v44p,v206,v151
+
+CONSTANT 4546 (gamma source: ml_project/reports/final_report.md section 11)
+gamma=0.004335 gamma_mult=4546 shift_t=30 t_frac=12 d2_frac=22
+k_values_where_round_gamma_2k_equals_4546=[20]
+  gamma*2^20=4545.576960000 round=4546
+check: d2_frac - t_frac = 22 - 12 = 10 (shift of 2**10 between d2 and t scaling)

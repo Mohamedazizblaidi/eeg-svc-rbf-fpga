@@ -1,0 +1,13 @@
+Dimension,Score_out_of_10,Risk,Evidence
+Data quality,8,Low,No missing values; 45 exact duplicate rows; 18 rows with extreme values; quantized grid.
+Sample size (rows),9,Low,"2,166,383 rows; abundant for row-level but misleading."
+Sample size (independent subjects),4,High,Only 121 subjects (61 ADHD / 60 Control); ~6.4 subjects/feature.
+Label quality,6,Medium,"Class consistent per subject; diagnosis criteria, source, rater, confidence undocumented."
+Feature quality,3,High,"19 quantized integer-valued channels; units, band, sampling rate, preprocessing all unknown."
+Independence,2,Critical,"Strong within-subject autocorrelation (lag-1 0.6–0.97); rows are time points, not independent units."
+Leakage risk,2,Critical,Subject leakage under random row split; ID number encodes cohort; acquisition confound unmeasured.
+Class balance,8,Low,Near-balanced at subject level (61/60); 55.7/44.3 at row level due to unequal recording lengths.
+Representativeness,2,Critical,"No demographics, site, device, age, sex, severity, or collection period metadata."
+Metadata,1,Critical,"No data dictionary, README, units, protocol, or external documentation supplied."
+Evaluation feasibility,4,High,Grouped subject-level CV possible but only 121 groups; no external validation cohort.
+Generalization potential,3,High,Single undocumented source; acquisition confound cannot be excluded.

@@ -1,0 +1,71 @@
+{
+  "n_subjects": 121,
+  "class_counts": {
+    "ADHD": 61,
+    "Control": 60
+  },
+  "duration_sec_by_class": {
+    "ADHD": {
+      "median": 143.6640625,
+      "min": 72.546875,
+      "max": 337.90625
+    },
+    "Control": {
+      "median": 122.1015625,
+      "min": 62.3671875,
+      "max": 203.0078125
+    }
+  },
+  "top_abs_effects": [
+    {
+      "feature": "P7__log_std",
+      "d": -1.084
+    },
+    {
+      "feature": "P7__spectral_entropy",
+      "d": 1.082
+    },
+    {
+      "feature": "P3__spectral_entropy",
+      "d": 1.075
+    },
+    {
+      "feature": "Fz__spectral_entropy",
+      "d": 1.019
+    },
+    {
+      "feature": "Fz__hjorth_mobility",
+      "d": -0.991
+    },
+    {
+      "feature": "Fz__acf1",
+      "d": 0.982
+    },
+    {
+      "feature": "T7__spectral_entropy",
+      "d": 0.868
+    },
+    {
+      "feature": "Pz__log_std",
+      "d": -0.866
+    },
+    {
+      "feature": "P3__log_std",
+      "d": -0.838
+    },
+    {
+      "feature": "Pz__spectral_entropy",
+      "d": 0.821
+    },
+    {
+      "feature": "Fp1__acf1",
+      "d": 0.818
+    },
+    {
+      "feature": "Fp1__hjorth_mobility",
+      "d": -0.81
+    }
+  ],
+  "n_features_rich": 380,
+  "n_subjects_with_outlier_features": 32
+}

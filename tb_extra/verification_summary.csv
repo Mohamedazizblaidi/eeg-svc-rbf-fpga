@@ -1,0 +1,7 @@
+set,lanes,vectors,status,rc,log,stop
+random5000,8,5000,PASS 5000 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_random5000_L8.log,59ms
+random5000,1,5000,PASS 5000 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_random5000_L1.log,293ms
+sat1000,8,1000,PASS 1000 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_sat1000_L8.log,12ms
+sat1000,1,1000,PASS 1000 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_sat1000_L1.log,122ms
+edge,8,66,PASS 66 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_edge_L8.log,6ms
+edge,1,66,PASS 66 0 0,0,C:\Users\ACER\Downloads\EEG ADHD\tb_extra\ghdl_work\ghdl_edge_L1.log,4ms

@@ -1,0 +1,24 @@
+python=3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
+numpy=2.2.6
+pandas=2.3.3
+scipy=1.16.1
+sklearn=1.7.2
+matplotlib=3.10.8
+streamlit=1.40.2
+reportlab=4.4.5
+pptx=1.0.2
+ghdl: path=C:\tools\bin\ghdl.exe
+GHDL 7.0.0-dev (6.0.0.r793.g39bd39022.dirty) [Dunoon edition]
+ Compiled with GNAT Version: 16.2.0
+ static elaboration, mcode JIT code generator
+Written by Tristan Gingold.
+
+Copyright (C) 2003 - 2026 Tristan Gingold.
+GHDL is free software, covered by the GNU General Public License.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+yosys: path=C:\Users\ACER\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\Scripts\yowasp-yosys.EXE
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+nextpnr-xilinx: NOT FOUND (nextpnr-xilinx)
+openFPGALoader: NOT FOUND (openFPGALoader)
+pdflatex: NOT FOUND (pdflatex)
+model_joblib_path=C:\Users\ACER\Downloads\EEG ADHD\ml_project\models\exported\raw_eeg_pipeline.joblib exists=True
