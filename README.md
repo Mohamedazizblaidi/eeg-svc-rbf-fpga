@@ -1,352 +1,95 @@
 # EEG SVC-RBF FPGA Research Project
 
-**Research flag only. Never a diagnosis. Not a medical device.**
+**Research only. Not a diagnosis, clinical screening tool, or medical device.**
 
-This repository contains a complete research project around a deployed integer support-vector
-classifier with a radial-basis-function kernel (SVC-RBF) for subject-level EEG classification. The
-project covers dataset assessment, machine-learning experiments, fixed-point export, synthesizable
-VHDL, independent golden-model verification, GHDL simulation, calibration, pruning, abstention and
-open-source FPGA resource estimates.
+This repository contains a fixed-point support-vector classifier with a radial-basis-function
+kernel (SVC-RBF), its VHDL inference implementation, and research reports for subject-level EEG
+classification. The hardware accepts **60 precomputed features for one subject**. It does not
+process raw EEG, extract features, or train the model.
 
-The deployed model and its constants were not modified. No vendor synthesis tool was used. All
-hardware results are either GHDL simulation results or clearly labelled open-source estimates.
+## Release and reproducibility status
 
----
+The repository includes the trained model constants and a small set of synthetic test vectors.
+These support running the software reference/emulator and checking the RTL structure. The bundled
+synthetic cases matched the integer golden model in the cleanup validation. A real GHDL simulation
+was **not** run during that validation; use the commands below to run it with GHDL installed.
 
-## 1. Scope and intent
+The complete machine-learning workflow is not a data-free clean-clone reproduction. It requires
+the source dataset, creates participant-level files locally, and depends on the Python packages
+listed in [`ml_project/requirements.txt`](ml_project/requirements.txt). Those generated files are
+intentionally excluded from this release. Historical reports describe experiments run before
+participant-level artifacts were removed; they should not be read as results newly reproduced
+from the bundled synthetic cases.
 
-The classifier consumes **60 pre-computed subject-level features**, not raw EEG samples. Raw EEG
-feature extraction remains on the host computer. The hardware core performs inference only; it does
-not train the model.
+### Privacy, dataset terms, and Git history
 
-The purpose of this repository is reproducibility and verification:
+- The source EEG dataset is separately attributed below and distributed under its own CC BY 4.0
+  terms; the repository's MIT code license does not apply to it. A dataset license does not establish
+  participant consent, ethics approval, or permission for every downstream use.
+- Learned parameters, including transformed support-vector values, are retained so the hardware
+  model remains runnable. They are data-derived; this project makes no differential-privacy or
+  membership-inference guarantee, and their redistribution and consent status have not been
+  independently established.
+- Participant-level tables, split lists, predictions, and vectors have been removed from the
+  current working tree. Locally regenerating them does not make them safe to publish; do not commit
+  them.
+- **Working-tree cleanup does not erase older commits.** Artifacts committed in previously
+  published Git history remain obtainable until that history is rewritten and the rewritten
+  history is published. This cleanup has not rewritten history or pushed any changes; forks and
+  caches may also retain old copies.
 
-- reproduce the fitted SVC-RBF model in integer arithmetic;
-- compare hardware against an independent software golden model;
-- provide subject-level evaluation on a frozen 19-subject test set;
-- document calibration, abstention and pruning experiments;
-- state clearly which results exist and which were not obtained.
+Review these risks and applicable dataset terms before redistributing the dataset, model, or
+repository.
 
-This is a research artifact. It must not be used for diagnosis, clinical screening or treatment
-decisions.
+## Repository contents
 
----
-
-## 2. Repository map
-
-| Path | Contents |
+| Path | Purpose |
 |---|---|
-| `Dataset/adhdata.csv` | Source EEG dataset, stored with Git LFS |
-| `dataset_assessment/` | Dataset profiling, quality checks and reports |
-| `ml_project/` | Machine-learning source, splits, reports, figures and predictions |
-| `software_outputs/` | Golden model, exported constants, memory files and reference outputs |
-| `hw/rtl/` | Synthesizable VHDL-2008 source |
+| `Dataset/` | Source EEG dataset (Git LFS) |
+| `dataset_assessment/` | Dataset profiling, quality and leakage-risk reports |
+| `ml_project/` | Feature generation, model workflow, aggregate reports and figures |
+| `software_outputs/` | Integer golden model and exported constants |
+| `hw/rtl/` | Synthesizable VHDL-2008 inference core |
 | `hw/tb/` | VHDL testbenches |
-| `hw/vectors/` | Exported vectors, memory files and fixed-point formats |
-| `hw/verify/` | Static audit, RTL emulator, edge cases and prediction scripts |
-| `hw/reports/` | Export and open-source verification reports |
-| `experiments/float_vs_fixed/` | Float-versus-fixed-point study |
-| `experiments/pruning/` | Support-vector and feature pruning study |
-| `experiments/calibration/` | Calibration and abstention study |
-| `fpga_flow/` | Open-source synthesis estimates and waveform tools |
-| `tb_extra/` | Additional vector sets, GHDL verification and defect regression |
-| `asic/` | ASIC-oriented notes and example flow |
-| `_work/` | Phase reports and version capture |
+| `hw/vectors/` | Model memories, formats, and synthetic public edge cases |
+| `hw/verify/` | RTL audit, emulator, predictions and test-vector export |
+| `experiments/` | Float/fixed comparison, calibration, abstention and pruning studies |
+| `fpga_flow/` | Open-source synthesis estimates and waveform utilities |
+| `tb_extra/` | Additional synthetic verification-set generator and regression tests |
 | `Explanation/` | Plain-language project explanations |
-| `EXPLAIN_TOMORROW/` | Additional explanatory notes |
 
----
+## Quick start: bundled model and synthetic checks
 
-## 3. Overall workflow
+### 1. Clone the repository and fetch Git LFS data
 
-```mermaid
-flowchart LR
-    A[Raw EEG dataset] --> B[Subject-level feature aggregation]
-    B --> C[Grouped train/validation/test split]
-    C --> D[Model training and grouped CV]
-    D --> E[Deployed SVC-RBF model]
-    E --> F[Fixed-point export]
-    F --> G[VHDL constants and memory files]
-    G --> H[VHDL inference core]
-    H --> I[GHDL simulation]
-    I --> J[Golden-model comparison]
-    J --> K[Reports and figures]
-```
-
----
-
-## 4. Dataset
-
-Source: Motie Nasrabadi et al., **EEG data for ADHD / Control children**, IEEE DataPort, 2020,
-DOI `10.21227/rzfh-zn36`.
-
-| Property | Value |
-|---|---|
-| Raw rows | 2,166,383 |
-| Columns | 21 |
-| Subjects | 121 |
-| ADHD / Control | 61 / 60 |
-| Age range | 7 to 12 years |
-| EEG channels | 19 |
-| Sampling rate | 128 Hz |
-| Task | Visual attention |
-| Label level | Subject |
-
-The label belongs to the subject, not to individual rows. Row-level splitting would leak highly
-autocorrelated samples from the same person into multiple folds, so grouped subject-level splits
-were used throughout.
-
-### Dataset figures
-
-![Dataset size overview](dataset_assessment/figures/01_dataset_size_overview.png)
-
-*Dataset size overview generated by the dataset assessment scripts.*
-
-![Group distribution](dataset_assessment/figures/07_group_distribution.png)
-
-*Class/group distribution from the dataset assessment.*
-
-Detailed reports are in `dataset_assessment/`, including readiness assessment, leakage-risk
-analysis and label-quality checks.
-
----
-
-## 5. Machine-learning pipeline
-
-Preprocessing aggregated each subject into 380 features describing variability, temporal
-dependence and spectral content. A selector retained 60 features inside the cross-validation
-pipeline. The final model is an SVC-RBF with:
-
-| Parameter | Value |
-|---|---|
-| `C` | 31.43 |
-| `gamma` | 0.004335 |
-| Support vectors | 60 |
-| Selected features | 60 |
-
-Cross-validation used subject identifiers as groups. Test subjects were frozen before fitting.
-
-### Held-out test results
-
-From `ml_project/reports/final_report.md`:
-
-| Metric | Value | 95% bootstrap CI |
-|---|---:|---|
-| Accuracy | 0.737 | [0.526, 0.895] |
-| Balanced accuracy | 0.739 | [0.518, 0.917] |
-| ROC-AUC | 0.733 | [0.478, 0.936] |
-| PR-AUC | 0.797 | not obtained |
-| Precision (ADHD) | 0.778 | [0.444, 1.000] |
-| Recall (ADHD) | 0.700 | [0.375, 1.000] |
-| Specificity | 0.778 | not obtained |
-| F1 | 0.737 | [0.429, 0.917] |
-| MCC | 0.478 | not obtained |
-| Cohen's kappa | 0.475 | not obtained |
-| Log loss | 0.645 | not obtained |
-| Brier score | 0.215 | not obtained |
-
-The test set contains only 19 subjects. The ROC-AUC confidence interval includes 0.5, so
-discrimination is not statistically conclusive. No external cohort was used.
-
-### Evaluation figures
-
-![Confusion matrix](ml_project/figures/evaluation/confusion_matrix_test.png)
-
-*Confusion matrix on the 19-subject test set: TN=7, FP=2, FN=3, TP=7.*
-
-![ROC curve](ml_project/figures/evaluation/roc_curve_test.png)
-
-*ROC curve for the held-out test set.*
-
-![Precision-recall curve](ml_project/figures/evaluation/pr_curve_test.png)
-
-*Precision-recall curve for the held-out test set.*
-
----
-
-## 6. Fixed-point design
-
-The deployed model was exported without modification into integer constants. The inference path
-contains no floating-point arithmetic.
-
-| Quantity | Bits | Fractional bits | Format |
-|---|---:|---:|---|
-| Raw input | 24 | 14 | Q10.14 |
-| Inverse scale | 24 | 12 | Q12.12 |
-| Scaled feature | 16 | 11 | Q5.11 |
-| Support vector | 16 | 11 | Q5.11 |
-| Dual coefficient | 16 | 8 | Q8.8 |
-| Squared distance | 40 | 22 | Q18.22 |
-| Exponent argument `t` | 17 | 12 | Q5.12 |
-| Kernel | 17 | 16 | unsigned Q1.16 |
-| Accumulator | 48 | 24 | Q8.24 |
-| Exponent table | 2049 x 17 | 16 | unsigned Q1.16 entries |
-
-The convention is Qm.n, where `m` is the total number of bits minus the fractional bits and
-includes the sign bit. Unsigned entries are marked UQ.
-
-Key constants:
-
-- `gamma_mult = 4546`, right shift `30`;
-- exponent table depth `2049`;
-- table address shift `5`;
-- `kernel_one = 65536`;
-- `intercept_q = -30735621`;
-- `threshold_q = -814237`.
-
-The exponent argument `t` is clipped to `[0, 65504]` before indexing. The index is `t >> 5`, giving
-base indices `0` to `2047`. The 5 low bits drive linear interpolation with a rounding term of 16
-before the right shift of 5. Entry 2048 is used as the upper neighbour at index 2047.
-
-All shifts are arithmetic floor shifts. Rounding-to-nearest adds `2^(s-1)` before a right shift.
-Saturation clamps values to the signed two's-complement range of the declared width.
-
----
-
-## 7. Hardware architecture
-
-```mermaid
-flowchart LR
-    A[60 input features] --> B[Scaler: mean and inv_scale]
-    B --> C[Squared-distance lanes]
-    C --> D[Exponent LUT and interpolation]
-    D --> E[Coefficient MAC]
-    E --> F[Decision threshold]
-    F --> G[Decision bit and value]
-```
-
-The top entity is `svc_rbf_infer`. It supports two configurations:
-
-| Configuration | Lanes | Cycles per vector | Time at 100 MHz |
-|---|---:|---:|---:|
-| Architecture A | 1 | 3,901 | 39.01 us |
-| Architecture B | 8 | 781 | 7.81 us |
-
-Both configurations produce identical decisions because integer addition is associative. The
-cycle model is:
-
-```text
-cycles = 121 + 60 * (ceil(60 / N_LANES) + 3)
-```
-
-The 100 MHz clock is a design target, not measured hardware timing.
-
-![Simulated latency](hw/figures/simulated_latency.png)
-
-*Simulated cycles per vector converted at the 100 MHz target clock. Not timing sign-off.*
-
-The synthesizable RTL is in `hw/rtl/`. No vendor IP is used.
-
----
-
-## 8. Verification
-
-Four independent checks were used:
-
-1. **Golden model** — `software_outputs/golden_reference.py`, the authoritative integer reference.
-2. **RTL emulator** — `hw/verify/rtl_emulator.py`, mirrors the RTL operation by operation.
-3. **Static audit** — `hw/verify/rtl_audit.py`, compares entity declarations and port maps.
-4. **GHDL simulation** — real VHDL simulation over the full vector set.
-
-### Verification coverage
-
-| Check | Architecture A | Architecture B |
-|---|---:|---:|
-| Full-suite VHDL simulation | 2146 vectors, 0 mismatches | 2146 vectors, 0 mismatches |
-| RTL mirror vs golden | 2146 / 2146 exact | 2146 / 2146 exact |
-| Static port audit | PASS | PASS |
-| Saturation edge cases | 8 / 8 exact | 8 / 8 exact |
-| Simulated HIL, deployed | 2146 vectors | 2146 vectors |
-| Simulated HIL, random | 5000 vectors | 5000 vectors |
-| Simulated HIL, saturation | 1000 vectors | 1000 vectors |
-
-The 2,146 vectors comprise 121 subject vectors, 2,000 perturbations and 25 edge, boundary or
-error vectors.
-
-Two defects were found and fixed:
-
-- the exponent lookup returned zero for an exact self-match at `t = 0`;
-- the coefficient accumulator was not cleared between subjects.
-
-Named regression tests cover both defects. See `tb_extra/REGRESSION_LIST.md`.
-
----
-
-## 9. Calibration, abstention and pruning
-
-Calibrators were fitted on out-of-fold training predictions and evaluated on the 19 test subjects.
-With only 19 subjects, these results are weak and cannot rank calibration methods reliably.
-
-![Reliability diagrams](experiments/calibration/reliability.png)
-
-*Reliability diagrams on 19 test subjects.*
-
-The abstention margin was frozen on out-of-fold training predictions for 80 percent coverage. On
-test, coverage was 0.895 and abstention rate 0.105. Accuracy on non-abstained subjects was 0.706.
-
-Pruning studied support-vector removal and feature selection. The best eligible variant,
-`features_30`, reduced parameter bytes by 32.05 percent. No variant reached the 70 percent target.
-
-![Pruning trade-off](experiments/pruning/pareto.png)
-
-*Pruning trade-off. No variant reaches the 70 percent size-reduction target.*
-
----
-
-## 10. Open-source FPGA estimates
-
-Yosys 0.71 with `synth_xilinx -family xc7` was used to produce synthesis estimates. The estimates
-are flattened by instance multiplicity and include debug logic. They are upper bounds, not vendor
-results.
-
-| Primitive | Architecture A | Architecture B |
-|---|---:|---:|
-| LUT total | 8,397 | 13,732 |
-| DSP48E1 | 8 | 15 |
-| FDRE + FDSE | 1,179 | 1,176 |
-| CARRY4 | 397 | 409 |
-| RAM64M | 16 | 16 |
-| IBUF / OBUF / BUFG | 28 / 626 / 1 | 28 / 626 / 1 |
-
-The debug ports include 626 output buffers. A rerun with debug ports excluded is future work.
-
-**Not obtained:**
-
-- open-source place-and-route;
-- maximum frequency sign-off;
-- bitstream;
-- power measurement;
-- physical board validation.
-
-The open-source place-and-route toolchain was not installed in the working environment. No
-place-and-route result file was produced because no flow was run.
-
-Waveform files are provided as compact FST files under `fpga_flow/waves/`. They are simulation
-artifacts, not hardware evidence.
-
----
-
-## 11. Reproduction
-
-### Clone with Git LFS
-
-The source dataset is stored with Git LFS. Install Git LFS before cloning:
+Install Git LFS before cloning if you also need the source dataset:
 
 ```bash
 git lfs install
 git clone https://github.com/Mohamedazizblaidi/eeg-svc-rbf-fpga.git
 cd eeg-svc-rbf-fpga
+git lfs pull
 ```
 
-### Python environment
+The model files and synthetic checks do not require regenerating participant-level derivatives.
+The dataset is only needed for the ML workflow described below.
 
-The ML experiments used Python 3.13 with packages listed in `ml_project/requirements.txt`:
+### 2. Install Python dependencies
+
+The pinned environment is Python 3.13 with packages in `ml_project/requirements.txt`:
 
 ```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 python -m pip install -r ml_project/requirements.txt
 ```
 
-### Core verification scripts
+On Windows, activate with `.venv\Scripts\activate` instead. The requirements include the
+machine-learning and plotting stack; installation may be more than is needed for the RTL-only
+checks.
+
+### 3. Run bundled checks
 
 From the repository root:
 
@@ -357,80 +100,95 @@ python hw/verify/edge_cases.py
 python hw/verify/predict.py
 ```
 
-GHDL 7.0.0-dev was used for simulation. The GHDL flow is in `hw/verify/open_source/ghdl_flow.py`.
+The audit and emulator run without an HDL simulator. `edge_cases.py` and `predict.py` use the
+bundled model and synthetic edge cases. They write generated outputs under ignored paths.
 
-### Experiments
+### 4. Run real VHDL simulation (requires GHDL)
 
-```bash
-python experiments/float_vs_fixed/study.py
-python experiments/pruning/study.py
-python experiments/calibration/study.py
-```
-
-### Figures and reports
+Install a GHDL build with VHDL-2008 support and ensure `ghdl` is on `PATH`. Then run:
 
 ```bash
-python dataset_assessment/make_figures.py
-python dataset_assessment/make_tables.py
-python hw/verify/make_result_figures.py
-python fpga_flow/generate_waves.py
+python hw/verify/open_source/ghdl_flow.py --step sim --lanes 8
+python hw/verify/open_source/ghdl_flow.py --step sim --lanes 1
 ```
 
-Full rebuilds can take a long time, especially GHDL simulation over thousands of vectors.
+The flow uses the bundled synthetic vectors. It creates simulator inputs and build products in
+ignored output directories. Alternatively set `GHDL_PATH` to the executable location. For an
+optional open-source synthesis estimate, install YoWASP Yosys (`python -m pip install
+yowasp-yosys`) and run:
 
----
+```bash
+python hw/verify/open_source/ghdl_flow.py --step all --lanes 8
+```
 
-## 12. Software versions
+The synthesis estimate is not a Vivado result, place-and-route result, timing sign-off, or
+measurement on physical hardware.
 
-Recorded versions:
+## Recreate local ML inputs
 
-- Python 3.13;
-- NumPy 2.2.6;
-- pandas 2.3.3;
-- SciPy 1.16.1;
-- scikit-learn 1.7.2;
-- GHDL 7.0.0-dev;
-- yowasp-yosys 0.71;
-- GTKWave 3.3.116.
+Only proceed if you have the right to use the source data for this purpose. The following commands
+create participant-level derivatives locally:
 
-See `_work/phase0_versions.txt` and `fpga_flow/tool_probe.json`.
+```bash
+python ml_project/src/data/build_subject_table.py
+python ml_project/src/data/split.py
+python hw/verify/export_test_vectors.py
+```
 
----
+The scripts create subject features and split files under `ml_project/data/`, and participant
+vectors under `hw/vectors/`. These are ignored by Git because they contain participant-level or
+data-derived information. Do not remove the ignore rules or commit these outputs. The feature
+exporter requires the locally generated features and the bundled selected-feature metadata.
 
-## 13. Limitations
+The study scripts are in `experiments/float_vs_fixed/`, `experiments/pruning/`, and
+`experiments/calibration/`. Reports summarize the prior study; rerunning the full analyses requires
+the local data products and may take substantial time.
 
-- No vendor synthesis was used.
-- No Vivado result exists.
-- No bitstream was generated.
-- No physical FPGA board was used.
-- No timing sign-off or measured maximum frequency exists.
-- No power measurement exists.
-- Open-source resource figures are estimates that include debug logic.
-- The test set contains only 19 subjects.
-- No external validation cohort was used.
-- No demographic or subgroup metadata were available.
-- Raw EEG feature extraction is not implemented in hardware.
-- The application is a research flag only, not a diagnosis and not a medical device.
+## Model and hardware
 
----
+The model uses 60 selected features and 60 support vectors. Preprocessing and feature selection are
+part of the software pipeline; the hardware performs fixed-point inference only. The RTL supports
+one-lane and eight-lane configurations. Their cycle counts are design-model estimates at the
+stated 100 MHz target, not measured FPGA performance.
 
-## 14. Data and citation
+| Quantity | Representation |
+|---|---|
+| Raw input | signed 24-bit, 14 fractional bits |
+| Scaled feature / support vector | signed 16-bit, 11 fractional bits |
+| Dual coefficient | signed 16-bit, 8 fractional bits |
+| Squared distance | signed 40-bit, 22 fractional bits |
+| Kernel lookup table | 2,049 unsigned 17-bit entries |
+| Accumulator | signed 48-bit, 24 fractional bits |
+
+The inference implementation and integer golden model are in `hw/rtl/` and
+`software_outputs/golden_reference.py`.
+
+## Reported study results and limitations
+
+The aggregate held-out results in `ml_project/reports/final_report.md` were reported for a test set
+of 19 subjects: accuracy 0.737 and ROC-AUC 0.733 (95% bootstrap interval 0.478–0.936). The
+interval includes 0.5; the sample is small, and no external cohort was used. These are reported
+study results, not a claim that the ML pipeline was rerun from this public checkout.
+
+Open-source resource estimates and verification documentation are in
+[`HARDWARE_VERIFICATION.md`](HARDWARE_VERIFICATION.md) and `hw/reports/`. No vendor synthesis,
+place-and-route, bitstream, power measurement, timing sign-off, or physical FPGA validation is
+provided. Historical verification included participant-derived vectors that are no longer
+distributed; the current public test inputs are synthetic.
+
+No clinical validity or safety is established. Do not use the project to make decisions about a
+person.
+
+## Licenses and citation
+
+Project code is licensed under the [MIT License](LICENSE), except for material with separate terms.
+The source dataset has separate CC BY 4.0 terms and requires its own attribution; check the dataset
+source and applicable terms before redistribution. The status of retained data-derived model
+artifacts should also be reviewed independently.
 
 Dataset citation:
 
-```text
-A. Motie Nasrabadi, A. Allahverdy, M. Samavati and M. R. Mohammadi,
-"EEG data for ADHD / Control children," IEEE DataPort, 2020,
-DOI 10.21227/rzfh-zn36.
-```
+> A. Motie Nasrabadi, A. Allahverdy, M. Samavati and M. R. Mohammadi, “EEG data for ADHD / Control
+> children,” IEEE DataPort, 2020, DOI [10.21227/rzfh-zn36](https://doi.org/10.21227/rzfh-zn36).
 
-No clinical claim is made. Professional review is required for any decision about a person.
-
----
-
-## 15. Final note
-
-This repository documents a reproducible fixed-point research implementation and its verification.
-It does not establish clinical validity, deployability on a real FPGA, or safety for medical use.
-
-**Research flag only. Never a diagnosis. Not a medical device.**
+**Research only. Not a diagnosis, clinical screening tool, or medical device.**

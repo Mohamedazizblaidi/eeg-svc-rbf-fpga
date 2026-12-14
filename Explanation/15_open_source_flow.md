@@ -7,7 +7,7 @@ open-source tools that need very little disk space.
 
 | Tool | What it does here | How big |
 |---|---|---|
-| **GHDL** | A real VHDL simulator. Runs the full 2,146-vector test. | portable ZIP, ~100 MB extracted |
+| **GHDL** | A real VHDL simulator. Runs the bundled synthetic edge cases. | portable ZIP, ~100 MB extracted |
 | **YoWASP Yosys** | A synthesis tool delivered as a small Python package. Gives synthesizability and rough resource counts. | ~7 MB wheel plus a small runtime |
 
 No installer, no registry changes, no giant environment.
@@ -16,7 +16,7 @@ No installer, no registry changes, no giant environment.
 
 1. **GHDL**: download the Windows standalone ZIP (mcode / mingw64) from
    https://github.com/ghdl/ghdl/releases/nightly
-   Extract it to `C:\tools\ghdl`, add `C:\tools\ghdl\bin` to PATH, then test `ghdl --version`.
+   Extract it to `<GHDL installation directory>`, add `<GHDL installation directory>/bin` to PATH, then test `ghdl --version`.
 2. **Yosys**: `python -m pip install yowasp-yosys`, then test `yowasp-yosys -V`.
 
 Full details are in `hw/verify/open_source/README.md`.
@@ -24,7 +24,7 @@ Full details are in `hw/verify/open_source/README.md`.
 ## Run the flow
 
 ```bat
-cd "C:\Users\ACER\Downloads\EEG ADHD"
+cd "<repository-root>"
 python hw\verify\open_source\ghdl_flow.py --step all
 ```
 
@@ -35,10 +35,9 @@ python hw\verify\open_source\ghdl_flow.py --step all --dry-run
 
 ## What you get (actual results)
 
-- `hw/build/ghdl/sim_status_ghdl_L8.txt` → `PASS 2146 0 0`, with the log reporting
-  `VECTORS=2146 MISMATCHES=0`. This is a **real VHDL simulation** of all 2,146 vectors on
-  both Architecture B (723 cycles/vector) and Architecture A (3,901 cycles/vector). Both passed
-  with zero mismatches, closing the gap left by Vivado.
+- The current public GHDL flow builds its numeric input from synthetic edge cases. Earlier
+  2,146-vector participant-derived runs passed on both architectures; those inputs are not
+  included or reproducible from this release.
 - `hw/reports/open_source_resource_estimates.csv` — rough cell counts from GHDL + generic Yosys.
   For Architecture B: 2,090 cells in the top module (including debug logic), with 1,033 AND,
   2,840 MUX, 345 OR, 647 XOR cells and about 123 flip-flops. These are **generic estimates**,

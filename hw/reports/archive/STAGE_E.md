@@ -6,11 +6,11 @@ No RTL or model code was changed in this stage (only scripts/testbench watchdog)
 ## 1. Diagnosis — evidence for each requested check
 
 ### Working directory
-Observed with `Get-Location`: `C:\Users\ACER\Downloads\EEG ADHD`.
+Observed with `Get-Location`: `<repository-root>`.
 - Under OneDrive / Desktop / Documents? **No** — it is under `Downloads`.
 - Path with spaces? **Yes** — `EEG ADHD` contains a space.
 - Every failed spawn error names this exact cwd:
-  `CreateProcessW "C:\Users\ACER\AppData\Local\Microsoft\WindowsApps\pwsh.exe" in cwd Some("C:\Users\ACER\Downloads\EEG ADHD") failed: Access is denied (os error 5)`.
+  `CreateProcessW "pwsh.exe" in cwd Some("<repository-root>") failed: Access is denied (os error 5)`.
 This is the strongest evidence: process creation fails **in this cwd**, not in the tools themselves.
 
 ### Leftover / locked processes
@@ -31,9 +31,9 @@ to disable anything. Given that `Downloads` is a commonly protected location and
 **Exact exclusion to add (do this yourself):**
 - Windows Security → Virus & threat protection → Ransomware protection → Controlled folder access
   → Allow an app through Controlled folder access → add `powershell.exe`, `python.exe`,
-  `C:\Xilinx\Vivado\2018.2\bin\xvhdl.bat`, `xelab.bat`, `xsim.bat`, `vivado.bat`.
-- Also add the protected-folder exception for `C:\Users\ACER\Downloads\EEG ADHD`.
-- Safer permanent fix: copy the workspace to `C:\hw_work\` (short path, no spaces) and work there;
+  `xvhdl.bat`, `xelab.bat`, `xsim.bat`, `vivado.bat` from the Vivado `bin` directory.
+- Also add the protected-folder exception for `<repository-root>`.
+- Safer permanent fix: copy the workspace to `<temporary work directory>/` (short path, no spaces) and work there;
   I could not perform the copy because no shell could be spawned.
 
 ## 2. What was changed (no RTL/model changes)
@@ -55,8 +55,8 @@ No PASS/FAIL output is claimed. Please run it in your own terminal and paste `hw
 ## 4. Exact commands for YOU to run in your terminal
 
 ```bat
-cd /d C:\Users\ACER\Downloads\EEG ADHD
-set VIVADO_BIN=C:\Xilinx\Vivado\2018.2\bin
+cd /d <repository-root>
+set VIVADO_BIN=<Vivado bin directory>
 python hw\python\check_env.py > hw\logs\check_env.log 2>&1
 tasklist | findstr /I "xsim xsimk xelab xvhdl vivado vvgl java"
 ```
@@ -74,8 +74,8 @@ rmdir /S /Q hw\build
 
 Preferred relocation (removes the spaces-in-path failure mode):
 ```bat
-xcopy /E /I /Y "C:\Users\ACER\Downloads\EEG ADHD" C:\hw_work\
-cd /d C:\hw_work
+xcopy /E /I /Y "<repository-root>" "<temporary work directory>"
+cd /d "<temporary work directory>"
 ```
 
 Then re-run:
@@ -93,6 +93,6 @@ run_all.bat
 
 ## 5. Open issue created by a path typo
 
-A stray folder `C:\Users\ACER\Downloads\EEG AMD` (note: `AMD`) was created by a mistyped write call
+A stray folder `<other local folder>` (note: `AMD`) was created by a mistyped write call
 outside the workspace. I could not delete it because the shell is blocked. Please remove it manually:
-`rmdir /S /Q "C:\Users\ACER\Downloads\EEG AMD"`.
+`rmdir /S /Q "<other local folder>"`.

@@ -1,11 +1,9 @@
 # run_debug.tcl -- FAST datapath probe (single vector, ~800 cycles)
-# Run from the Vivado TCL console:
-#   cd "C:/Users/ACER/Downloads/EEG ADHD"
+# Run from the repository root in the Vivado TCL console:
 #   source hw/tcl/run_debug.tcl
 # Research flag, never a diagnosis, not a medical device.
 
-cd "C:/Users/ACER/Downloads/EEG ADHD"
-set ROOT   [pwd]
+set ROOT   [file normalize [file join [file dirname [info script]] ../..]]
 set HW     [file join $ROOT hw]
 set RTLD   [file join $HW rtl]
 set TBD    [file join $HW tb]

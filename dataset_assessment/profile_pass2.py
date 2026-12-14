@@ -15,9 +15,7 @@ changes = int((id_series != id_series.shift()).sum())
 res['n_id_blocks_in_file'] = changes
 res['n_unique_ids'] = int(id_series.nunique())
 
-# class order and ID first appearance order
-first_idx = id_series.drop_duplicates().index
-res['first_appearance_ids'] = list(id_series.iloc[first_idx[:15]])
+# Class order; do not persist or print individual IDs.
 res['n_class_blocks'] = int((df['Class'] != df['Class'].shift()).sum())
 
 # Per-ID: rows, unique feature-rows, max repeat of a feature row, unique classes

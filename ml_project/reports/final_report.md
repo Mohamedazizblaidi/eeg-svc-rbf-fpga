@@ -100,14 +100,13 @@ Confusion matrix (rows true Control/ADHD, columns predicted Control/ADHD): TN=7,
 The wide confidence intervals reflect only 19 test subjects; ROC-AUC CI includes 0.5, so
 discrimination on this small test set is not statistically conclusive.
 
-Test predictions: `predictions/final_test_predictions.csv`.
+Individual test predictions are generated locally and are not included in this release.
 
 ## 14. Error Analysis
 
-Five errors: three ADHD subjects predicted Control (v28p p=0.279, v206 p=0.061, v288 p=0.269)
-and two Controls predicted ADHD (v44p p=0.799, v151 p=0.885). High-confidence errors (v206, v151)
-are the most concerning. With no demographic/subgroup metadata, subgroup analysis is impossible.
-See `reports/tables/test_error_cases.csv` and `figures/evaluation/`.
+There were three ADHD false negatives and two Control false positives. Individual error records
+and probabilities are not included in this release. With no demographic/subgroup metadata,
+subgroup analysis is impossible. Aggregate figures remain in `figures/evaluation/`.
 
 ## 15. Explainability
 
@@ -138,11 +137,11 @@ CV + validation; test used once. Artifacts in `models/best_model/` and `models/e
 ## 18. Inference
 
 ```bash
-python src/inference/predict.py --input data/interim/inference_sample_raw_eeg.csv
+python src/inference/predict.py --input <local-one-subject-raw-eeg.csv>
 # mode --features for pre-aggregated subject-feature CSV
 ```
-Tested on an unseen test subject (v110): predicted Control, P(ADHD)=0.189584 — exactly matching
-the frozen test prediction. Invalid input is rejected gracefully. The loader requires
+Inference was tested on a held-out sample; individual predictions are omitted from this release.
+Invalid input is rejected gracefully. The loader requires
 `ml_project/src` on `sys.path` (handled by the script) because the saved raw pipeline references
 `features.engineering`.
 

@@ -36,7 +36,8 @@ for mod in ("numpy", "pandas", "scipy", "sklearn", "matplotlib", "streamlit", "r
     except Exception as e:
         say(f"{mod}=MISSING ({type(e).__name__})")
 
-cmd("ghdl", [r"C:\tools\bin\ghdl.exe", "--version"])
+cmd("ghdl", [shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl"),
+             "--version"])
 cmd("yosys", ["yowasp-yosys", "-V"])
 cmd("nextpnr-xilinx", ["nextpnr-xilinx", "--version"])
 cmd("openFPGALoader", ["openFPGALoader", "--version"])

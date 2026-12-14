@@ -34,7 +34,7 @@ physical-design/tape-out plan.
 ## Quick start (no PDK needed — works with the tools already installed)
 
 ```bat
-cd "C:\Users\ACER\Downloads\EEG ADHD"
+cd "<repository-root>"
 python asic\flow\run_yosys.py --mode generic
 ```
 

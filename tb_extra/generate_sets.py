@@ -2,7 +2,6 @@
 Research flag only -- never a diagnosis, not a medical device.
 """
 import collections
-import csv
 import json
 import os
 import sys
@@ -91,42 +90,24 @@ def write_set(name, vectors):
 
 
 def main():
-    ids_tr = set(pd_read := __import__("pandas").read_csv(
-        os.path.join(ROOT, "ml_project", "data", "splits", "train_subjects.csv"), dtype=str)["ID"])
-    ids_va = set(__import__("pandas").read_csv(
-        os.path.join(ROOT, "ml_project", "data", "splits", "validation_subjects.csv"), dtype=str)["ID"])
-    ids_ok = ids_tr | ids_va
-    raw_by_id = {}
-    for ln in open(os.path.join(VEC, "test_vectors.txt"), encoding="utf-8"):
-        if ln.startswith("subj:"):
-            p = ln.split(); sid = p[0].split(":", 1)[1]
-            if sid in ids_ok:
-                raw_by_id[sid] = [int(x) for x in p[3:]]
-    X = np.array(list(raw_by_id.values()))
-    print(f"training-derived subject vectors={len(X)} features={X.shape[1]}")
     rng = np.random.default_rng(42)
-
-    random_set = [list(X[rng.integers(0, len(X)), j] for j in range(60)) for _ in range(5000)]
+    random_set = rng.integers(-819200, 819201, size=(5000, 60)).tolist()
     sat_set = []
-    for _ in range(1000):
-        v = list(X[rng.integers(0, len(X))]).copy()
+    for v in rng.integers(-819200, 819201, size=(1000, 60)).tolist():
         for j in rng.choice(60, size=8, replace=False):
             v[int(j)] = int(8388607) if rng.integers(0, 2) else int(-8388608)
         sat_set.append(v)
 
     edge = []
-    edge.append(("all_zero", [0] * 60))
-    edge.append(("means", list(mean)))
-    for k in range(60):
-        raw = []
-        for j in range(60):
-            num = int(SV[k][j]) * (1 << 15)
-            raw.append(int(mean[j]) + (num // int(inv[j]) if inv[j] else 0))
-        edge.append((f"sv_{k}", raw))
-    edge.append(("raw_max", [819200] * 60))
-    edge.append(("raw_min", [-819200] * 60))
-    edge.append(("raw_24bit_max", [8388607] * 60))
-    edge.append(("raw_24bit_min", [-8388608] * 60))
+    edge_path = os.path.join(VEC, "edge_cases.txt")
+    with open(edge_path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            fields = line.split()
+            if not fields or fields[0].startswith("#"):
+                continue
+            if len(fields) != 63:
+                raise ValueError(f"{edge_path}:{lineno}: expected a label, q, bit, and 60 inputs")
+            edge.append((fields[0], [int(x) for x in fields[3:]]))
     edge_vectors = [v for _, v in edge]
 
     bad = []

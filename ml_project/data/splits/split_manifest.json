@@ -21,26 +21,5 @@
       "Control": 9
     }
   },
-  "test_ids": [
-    "v110",
-    "v112",
-    "v113",
-    "v114",
-    "v123",
-    "v133",
-    "v151",
-    "v204",
-    "v206",
-    "v215",
-    "v22p",
-    "v238",
-    "v250",
-    "v288",
-    "v28p",
-    "v32p",
-    "v35p",
-    "v44p",
-    "v56p"
-  ],
   "notes": "Test IDs frozen before any model fitting. Never used for selection or tuning."
 }

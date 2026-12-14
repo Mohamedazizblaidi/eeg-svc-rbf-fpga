@@ -8,11 +8,11 @@ Status: COMPLETE. Research flag only. Never a diagnosis, not a medical device.
 not sign-off; no Vivado tool, report or number used; no bitstream or deployability claim without
 place-and-route; failed runs are recorded, not silently reused.
 
-## 2. Tool availability (`fpga_flow/tool_probe.json`)
+## 2. Tool availability (captured locally; raw JSON is ignored)
 
 | Tool | Status |
 |---|---|
-| GHDL 7.0.0-dev (mcode) | available at `C:\tools\bin\ghdl.exe` |
+| GHDL 7.0.0-dev (mcode) | available at `ghdl` |
 | yowasp-yosys 0.71 with `synth_xilinx -family xc7` | available |
 | nextpnr-xilinx | NOT installed; not in Ubuntu 24.04 apt (`nextpnr` search shows only iCE40/ECP5/GoWin/generic) |
 | openFPGALoader | NOT installed |
@@ -124,7 +124,7 @@ the project, so it adds nothing to the repository.
 ## 9. Files produced
 
 `fpga_flow/PROTOCOL_FROZEN.md`, `fpga_flow/NETLIST_FINDING.md`, `fpga_flow/probe_tools.py`,
-`tool_probe.json`, `run_synth_xilinx.py`, `weighted_cells.py`, `build/A_L1_netlist.v`,
+`run_synth_xilinx.py`, `weighted_cells.py`, `build/A_L1_netlist.v`,
 `build/B_L8_netlist.v`, `build/*.json`, `A_L1_synth.log`, `B_L8_synth.log`, `synth_console.txt`,
 `synth_summary.json`, `xilinx7_estimates.csv`, `xilinx7_weighted_estimates.csv`,
 `make_waveform.py`, `edge_wave.vcd`, `wave_ghdl.log`, `wave_console.txt`, `wave_status.txt`.

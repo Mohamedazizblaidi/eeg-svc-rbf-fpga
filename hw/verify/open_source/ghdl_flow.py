@@ -3,7 +3,7 @@
 Research flag only -- never a diagnosis, not a medical device.
 
 Steps:
-  sim   : GHDL analyzes and simulates tb_svc_rbf_infer over all vectors (real VHDL)
+  sim   : GHDL analyzes and simulates tb_svc_rbf_infer over synthetic edge cases (real VHDL)
   synth : GHDL --synth -> Verilog netlist -> YoWASP Yosys synth_xilinx + stat
                           -> parsed, honestly-labeled resource estimates
 
@@ -36,14 +36,20 @@ RTL_FILES = [
 ]
 
 
-def vector_count():
-    p = os.path.join(VEC, "tb_input.txt")
+def write_synthetic_vectors():
+    """Create the simulator input file from the public, synthetic edge cases."""
+    src = os.path.join(VEC, "edge_cases.txt")
+    dst = os.path.join(VEC, "tb_input.txt")
     n = 0
-    with open(p, encoding="utf-8") as f:
-        for line in f:
-            s = line.strip()
-            if s and not s.startswith("#"):
-                n += 1
+    with open(src, encoding="utf-8") as source, open(dst, "w", encoding="utf-8") as target:
+        for lineno, line in enumerate(source, 1):
+            fields = line.split()
+            if not fields or fields[0].startswith("#"):
+                continue
+            if len(fields) != 63:
+                raise ValueError(f"{src}:{lineno}: expected a label, q, bit, and 60 inputs")
+            target.write(" ".join(fields[1:]) + "\n")
+            n += 1
     return n
 
 
@@ -248,12 +254,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--step", choices=["sim", "synth", "all"], default="all")
     ap.add_argument("--lanes", type=int, default=8, choices=[1, 8])
-    ap.add_argument("--ghdl", default=os.environ.get("GHDL", "ghdl"))
+    ap.add_argument("--ghdl", default=shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl"))
     ap.add_argument("--yosys", default="yowasp-yosys")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    n_vec = vector_count()
+    n_vec = write_synthetic_vectors()
     print(f"FLOW: vectors={n_vec} lanes={args.lanes} step={args.step} dry_run={args.dry_run}")
 
     if not args.dry_run:

@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "software_outputs"))
 from study import fixed_decision, mean_all, inv_all, SV_ALL, dual_all, lut, INT_Q, THR_Q  # noqa: E402
 from golden_reference import sat as gsat, round_shift as grshift  # noqa: E402
 
-GHDL = r"C:\tools\bin\ghdl.exe"
+GHDL = shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl")
 fmt = json.load(open(os.path.join(ROOT, "hw", "vectors", "formats.json"), encoding="utf-8"))
 RTL = os.path.join(ROOT, "hw", "rtl")
 TB = os.path.join(ROOT, "hw", "tb")
@@ -187,7 +187,8 @@ def main():
                 lat = int(line.split("LATENCY_MEAN=")[1].split()[0])
         expected = 1 + k + (k + 1) + m * ((k + 7) // 8 + 2) + 1
         summary.append(dict(variant=name, k=k, m=m, rc=rc, latency_mean=lat,
-                            formula_cycles_B=expected, console=os.path.join(d, "ghdl_console.txt")))
+                            formula_cycles_B=expected,
+                            console=os.path.relpath(os.path.join(d, "ghdl_console.txt"), ROOT)))
         print(json.dumps(summary[-1]))
     json.dump(summary, open(os.path.join(ROOT, "experiments", "pruning", "ghdl_confirmation.json"), "w"), indent=2)
     return 0 if all(s["rc"] == 0 and s["latency_mean"] == s["formula_cycles_B"] for s in summary) else 1

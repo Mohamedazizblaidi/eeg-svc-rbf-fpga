@@ -63,12 +63,12 @@ That found two real bugs. First, when a subject matched a stored example exactly
 should be one, stored as 65536, but the hardware produced zero. We traced it to a boundary case in
 the look-up table's output conversion and fixed it.
 
-Second, the first subject was correct but later ones were wrong. At subject 704 the answer was too
-large by 535 million. That turned out to be the sum of all previous subjects — the accumulator was
-never cleared between subjects. We added a per-subject clear.
+Second, later outputs were wrong because the accumulator was not cleared between vectors. We added
+a per-vector clear.
 
-After both fixes, a software model that mirrors the VHDL exactly matches the golden model on all
-2,146 vectors, and one complete subject was verified in a real VHDL simulator."
+After both fixes, the public software mirror matches the golden model on eight synthetic edge
+cases. Historical participant-derived simulations also passed, but those inputs and per-vector
+results are not included."
 
 ## The honest limit (30 seconds)
 
@@ -78,8 +78,9 @@ I will not estimate them. The documentation says this clearly."
 
 ## Closing (15 seconds)
 
-"So: the research model was copied bit-for-bit into an integer-only hardware design and checked
-against the original across the full vector set. It remains a research flag, never a diagnosis,
+"So: the research model was copied into an integer-only hardware design and checked against the
+original on synthetic edge cases; historical aggregate verification results are documented. It
+remains a research flag, never a diagnosis,
 and not a medical device. Thank you — what would you like to ask?"
 
 ---
@@ -87,8 +88,8 @@ and not a medical device. Thank you — what would you like to ask?"
 ## If you have only one minute
 
 "The goal was to put a research ADHD classifier on a small FPGA without changing the model. We
-copied the SVC-RBF into integer VHDL and checked it number by number against the original Python
-version. That found two genuine bugs — a zero-at-exact-match case and an accumulator that was not
-reset between subjects — and both are fixed. A software mirror of the VHDL now matches the golden
-model on all 2,146 vectors. We could not finish synthesis, so I have no measured chip numbers and
+copied the SVC-RBF into integer VHDL and checked it against the original Python version. That found
+two genuine bugs — a zero-at-exact-match case and an accumulator that was not reset between
+vectors — and both are fixed. The public software mirror matches golden on eight synthetic edge
+cases. We could not finish synthesis, so I have no measured chip numbers and
 I won't invent them. This is a research flag, not a diagnosis."

@@ -11,7 +11,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "fpga_flow")
 WORK = os.path.join(OUT, "wave_work")
-GHDL = r"C:\tools\bin\ghdl.exe"
+GHDL = shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl")
 RTL = os.path.join(ROOT, "hw", "rtl")
 TB = os.path.join(ROOT, "hw", "tb")
 RTL_FILES = ["weights_pkg.vhd", "coef_mac.vhd", "controller.vhd", "exp_lut.vhd",

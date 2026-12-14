@@ -1,6 +1,6 @@
 {
   "n_random": 5000,
   "n_sat": 1000,
-  "n_edge": 66,
+  "n_edge": 8,
   "disagreements": 0
 }

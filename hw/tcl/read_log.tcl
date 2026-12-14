@@ -23,7 +23,7 @@ if {[llength $found] == 0} {
     puts "NO VIVADO LOG FOUND YET."
     puts "Vivado writes 'vivado.log' into the directory from which the GUI was launched,"
     puts "and sometimes into the project directory. Run the flow first:"
-    puts "  cd \"C:/Users/ACER/Downloads/EEG ADHD\""
+    puts "From the repository root, run:"
     puts "  source hw/tcl/run_archB.tcl"
     puts "Then source this file again."
     return

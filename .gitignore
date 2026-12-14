@@ -30,6 +30,7 @@ status_*.txt
 sim_out*.txt
 sim_status*.txt
 *.vcd
+work-obj*.cf
 hw/reports/yosys_stat_*.txt
 *_synth.log
 
@@ -46,5 +47,44 @@ catboost_info/
 *.log
 *.jou
 *.pb
+_work/phase0_versions.txt
+fpga_flow/tool_probe.json
+
+# Local participant-level data and derivatives (never publish)
+ml_project/data/interim/inference_sample_raw_eeg.csv
+ml_project/data/interim/subject_features.csv
+ml_project/data/splits/*_subjects.csv
+ml_project/predictions/final_test_predictions.csv
+ml_project/reports/tables/test_error_cases.csv
+ml_project/reports/tables/shap_individual_explanation.csv
+ml_project/reports/tables/robustness_results.json
+dataset_assessment/tables/id_row_counts.csv
+dataset_assessment/tables/per_id_feature_means.csv
+dataset_assessment/tables/per_id_unique_rows.csv
+dataset_assessment/tables/subject_allchannel_temporal.csv
+dataset_assessment/tables/subject_class_rowcounts.csv
+dataset_assessment/tables/subject_level_aggregates.csv
+dataset_assessment/tables/subject_shape_stats.csv
+dataset_assessment/tables/subject_table.csv
+dataset_assessment/tables/top_repeated_feature_vectors.csv
+experiments/calibration/oof_train_predictions.csv
+experiments/calibration/test_predictions.csv
+experiments/float_vs_fixed/subject_decisions.csv
+experiments/pruning/ghdl_variants/*/vectors.txt
+experiments/pruning/ghdl_variants/*/out.txt
+experiments/pruning/ghdl_variants/*/status.txt
+hw/reports/hardware_predictions.csv
+hw/vectors/test_vectors.txt
+hw/vectors/tb_input.txt
+hw/vectors/fp64_reference_outputs.csv
+hw/vectors/debug/first20_kernel_debug.txt
+software_outputs/test_vectors.txt
+software_outputs/fp64_reference_outputs.csv
+_work/phase0_inventory.txt
+fpga_flow/wave_gen_work/
+fpga_flow/waves/random_*.fst
+fpga_flow/waves/saturation_*.fst
+fpga_flow/waves/edge_selfmatch_*.fst
+fpga_flow/waves/multivector_*.fst
 
 

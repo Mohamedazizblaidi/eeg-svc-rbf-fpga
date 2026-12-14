@@ -22,8 +22,8 @@ dual = load_mem("dual.mem")
 lut = load_mem("exp_lut.mem")
 sv = load_mem("sv.mem")
 
-# default = first golden vector
-with open(os.path.join(VEC, "test_vectors.txt"), encoding="utf-8") as f:
+# default = first synthetic golden edge case
+with open(os.path.join(VEC, "edge_cases.txt"), encoding="utf-8") as f:
     for line in f:
         if line.strip() and not line.startswith("#"):
             parts = line.split()

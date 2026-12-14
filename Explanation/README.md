@@ -4,8 +4,9 @@ Everything in this folder is written in plain language. You do not need to be an
 explain the project after reading these.
 
 **The single most important sentence:**
-> We built a small, integer-only version of the ADHD research classifier that can run on a
-> cheap FPGA chip, and we proved it gives exactly the same answers as the original Python model.
+> We built a small, integer-only version of the ADHD research classifier for FPGA use. The
+> bundled synthetic verification cases match the original Python model; historical aggregate
+> participant-level verification results are documented separately.
 
 **The most important safety sentence (say it every time):**
 > This is a research flag only. It is not a diagnosis and not a medical device.
@@ -45,7 +46,7 @@ If you want one picture for a slide, open `14_full_project_diagram.md`.
 |---|---|---|
 | How many subjects? | 121 (61 ADHD, 60 Control) | `ml_project/reports/final_report.md` |
 | How well does the model work? | Balanced accuracy 0.739 on 19 test subjects, wide CI [0.518, 0.917] | same report — **not conclusive**, say the CI out loud |
-| Is the hardware bit-exact? | Yes — 2,146 / 2,146 vectors agree with golden in software emulation; vector 0 also proven in real simulation | `HARDWARE_VERIFICATION.md` |
+| Is the hardware bit-exact? | The 8 bundled synthetic cases match golden; historical 2,146-vector GHDL runs passed, but those inputs are not distributed | `HARDWARE_VERIFICATION.md` |
 
 ## The one thing you must never say
 

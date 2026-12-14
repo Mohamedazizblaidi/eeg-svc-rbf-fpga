@@ -1,4 +1,4 @@
 @echo off
-cd /d "C:\Users\ACER\Downloads\EEG ADHD"
+cd /d "%~dp0\..\.."
 streamlit run hw\verify\prediction_app.py
 pause

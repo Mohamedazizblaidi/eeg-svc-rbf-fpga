@@ -1,10 +1,21 @@
-"""Robustness probes on a held-out test subject (no model changes, no refitting)."""
-import os, sys, json, numpy as np, pandas as pd, joblib
-ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..','..'))
-sys.path.insert(0,os.path.join(ROOT,'ml_project','src'))
-sysd=ROOT+r'\ml_project\data\interim\inference_sample_raw_eeg.csv'
-raw=pd.read_csv(sysd)
-model=joblib.load(ROOT+r'\ml_project\models\exported\raw_eeg_pipeline.joblib')
+"""Robustness probes on an explicitly supplied EEG sample (no refitting)."""
+import argparse
+import json
+import os
+import sys
+
+import joblib
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'ml_project', 'src'))
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--input', required=True, help='Local CSV containing one subject of raw EEG rows')
+args = parser.parse_args()
+raw = pd.read_csv(args.input)
+model = joblib.load(os.path.join(ROOT, 'ml_project', 'models', 'exported', 'raw_eeg_pipeline.joblib'))
 base=float(model.predict_proba(raw)[:,1][0])
 rng=np.random.default_rng(42)
 res={'baseline_p_ADHD':base}
@@ -33,5 +44,8 @@ try:
 except Exception as e:
     res['invalid_input']=f'rejected: {type(e).__name__}'
 
-json.dump(res,open(ROOT+r'\ml_project\reports\tables\robustness_results.json','w'),indent=2)
+output = os.path.join(ROOT, 'ml_project', 'reports', 'tables', 'robustness_results.json')
+os.makedirs(os.path.dirname(output), exist_ok=True)
+with open(output, 'w', encoding='utf-8') as f:
+    json.dump(res, f, indent=2)
 print(json.dumps(res,indent=2))

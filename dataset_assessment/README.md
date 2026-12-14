@@ -1,11 +1,11 @@
 # Dataset ML Readiness Assessment — EEG ADHD (`adhdata.csv`)
 
-> **Scope note.** All local filesystem access was confined to `C:\Users\ACER\Downloads\EEG ADHD`.
-> No dataset link was actually supplied (the prompt contained only the literal placeholder
-> `<DATASET_LINK>`), so **no external documentation was fetched**. All findings below are
-> derived directly from the local file. Nothing is taken from external documentation, and
-> no external claims are made about the dataset's origin, diagnosis criteria, or collection
-> protocol. The original dataset was not modified.
+> **Scope note.** This assessment profiles the local `Dataset/adhdata.csv` file. The repository
+> now cites the source DOI `10.21227/rzfh-zn36`; its publication metadata describes the cohort
+> and high-level collection protocol and lists CC BY 4.0. The profiling pass itself was based on
+> the local file. Signal units, frequency band, electrode reference and complete preprocessing
+> remain unverified. A data license does not establish participant consent or ethics approval.
+> The original dataset was not modified.
 
 ---
 

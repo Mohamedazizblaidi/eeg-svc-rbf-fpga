@@ -1,6 +1,6 @@
 # run_scaler_test.tcl -- isolate scaler_stage arithmetic
-cd "C:/Users/ACER/Downloads/EEG ADHD"
-set ROOT [pwd]; set HW [file join $ROOT hw]
+set ROOT [file normalize [file join [file dirname [info script]] ../..]]
+set HW [file join $ROOT hw]
 set PROJ [file join $HW build vivado_scaler]
 proc say {m} { puts "SCALER-FLOW: $m" }
 catch { close_sim }; catch { close_project }

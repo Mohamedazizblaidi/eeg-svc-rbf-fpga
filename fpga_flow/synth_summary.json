@@ -1,5 +1,5 @@
 {
-  "driver": "C:\\Users\\ACER\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\Scripts\\yowasp-yosys.EXE",
+  "driver": "yowasp-yosys.exe",
   "family": "xc7",
   "top": "svc_rbf_infer",
   "note": "netlists regenerated with explicit -gN_LANES; originals untouched",
@@ -8,8 +8,8 @@
       "arch": "A_L1",
       "rc": 0,
       "elapsed_s": 208.5,
-      "log": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\fpga_flow\\A_L1_synth.log",
-      "json": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\fpga_flow\\build\\A_L1.json",
+      "log": "fpga_flow/A_L1_synth.log",
+      "json": "fpga_flow/build/A_L1.json",
       "ok": true,
       "explicit_lanes_marker": true,
       "cells": {
@@ -46,8 +46,8 @@
       "arch": "B_L8",
       "rc": 0,
       "elapsed_s": 241.9,
-      "log": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\fpga_flow\\B_L8_synth.log",
-      "json": "C:\\Users\\ACER\\Downloads\\EEG ADHD\\fpga_flow\\build\\B_L8.json",
+      "log": "fpga_flow/B_L8_synth.log",
+      "json": "fpga_flow/build/B_L8.json",
       "ok": true,
       "explicit_lanes_marker": true,
       "cells": {

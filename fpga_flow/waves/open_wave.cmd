@@ -2,7 +2,7 @@
 setlocal
 set "SCRIPT=%~dp0..\open_wave.sh"
 if "%~1"=="" (
-  set "WAVE=%~dp0multivector_B_L8.fst"
+  set "WAVE=%~dp0edge_allzero_B_L8.fst"
 ) else (
   set "WAVE=%~f1"
 )

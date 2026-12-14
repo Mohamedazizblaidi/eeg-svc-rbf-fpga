@@ -4,9 +4,9 @@
 
 | Item | Finding | Basis |
 |---|---|---|
-| Dataset name | Unknown ("EEG ADHD" per folder name) | Observed folder name only |
+| Dataset name | EEG data for ADHD / Control children | Source DOI cited in project README |
 | Version | Unknown | No version information present |
-| Source / origin | Unknown | No link supplied; no documentation file |
+| Source / origin | IEEE DataPort, DOI `10.21227/rzfh-zn36` | Project citation and source metadata |
 | Format | Single comma-separated CSV | Observed |
 | File size | 267,279,775 bytes (~255 MiB) | Observed |
 | Number of files | 1 | Observed |
@@ -14,12 +14,12 @@
 | Columns | 21 | Observed |
 | Labels | `Class` ∈ {ADHD, Control} | Observed |
 | Grouping key | `ID` (121 unique values, all prefixed `v`) | Observed |
-| Metadata files | None | Observed |
-| Documentation / README | None | Observed |
+| Metadata files | Aggregate project metadata only | Observed |
+| Documentation / README | Source citation and project documentation | Observed |
 
-No dataset link was supplied (only the placeholder `<DATASET_LINK>`), therefore no
-documentation-derived information is reported. Everything below is **directly observed**;
-inferences are explicitly marked.
+The source DOI and high-level cohort description are now documented. Findings about the CSV's
+structure below are **directly observed**; inferences are explicitly marked. The signal units,
+frequency band, electrode reference and complete preprocessing remain unverified.
 
 ## 2. Schema
 
@@ -100,14 +100,15 @@ the subject, not the row.
 
 ## 9. Intended use
 
-**Unknown.** No documentation, README, license, citation, or task description is present.
-Any intended use is an inference from the column names and cannot be verified.
+The cited source describes an ADHD / Control children's EEG dataset collected during a visual
+attention task. This assessment is limited to the local file; it does not establish clinical
+validity or fitness for diagnosis.
 
 ## 10. Observed vs stated vs inferred vs unknown
 
 | Category | Content |
 |---|---|
 | **Observed** | File size, schema, row/column counts, class counts, subject counts, missingness, duplicates, value distributions, correlations, ordering, autocorrelation |
-| **Stated in documentation/link** | None (no link or documentation supplied) |
+| **Stated in documentation/link** | Dataset title, cohort age range, channel count, sampling rate, visual-attention task, and CC BY 4.0 source license are cited in project documentation |
 | **Reasonable inference** | Columns are EEG electrodes; values are quantized/scaled samples; rows are time series; label is a clinical group membership |
-| **Unknown** | Units, frequency band, sampling rate, reference montage, preprocessing, collection site/device/period, demographics, diagnostic criteria, ground-truth provenance, intended use, license |
+| **Unknown** | Signal units, frequency band, complete preprocessing, collection site/device/period, demographics, detailed diagnostic criteria, ground-truth provenance, participant consent/ethics status |

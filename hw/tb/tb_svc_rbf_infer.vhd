@@ -1,6 +1,6 @@
 -- tb_svc_rbf_infer.vhd -- Stage 3, main self-checking testbench
 -- Research flag, never a diagnosis, not a medical device.
--- Reads hw/vectors/test_vectors.txt (textio), drives the core with valid/ready
+-- Reads a numeric vector file derived from synthetic edge cases, drives the core with valid/ready
 -- gaps and back-to-back vectors, writes hw/build/sim_out.txt in the same format,
 -- reports per-vector cycles (first input -> out_valid), and asserts PASS/FAIL.
 library ieee;
@@ -15,12 +15,12 @@ entity tb_svc_rbf_infer is
     N_LANES_G    : integer := 8;
     N_FEATURES_G : integer := 60;
     N_SV_G       : integer := 60;
-    N_VECTORS_G  : integer := 2146;
+    N_VECTORS_G  : integer := 8;
     CLK_NS       : real    := 10.0;
-    VEC_FILE     : string := "vectors/tb_input.txt";  -- numeric fields of test_vectors.txt
+    VEC_FILE     : string := "vectors/tb_input.txt";  -- numeric fields from edge_cases.txt
     OUT_FILE     : string := "build/sim_out.txt";
     STATUS_FILE  : string := "build/sim_status.txt";
-    REPORT_FSM   : boolean := false;  -- gate verbose FSM trace (off for 2146-vector runs)
+    REPORT_FSM   : boolean := false;
     DEBUG_TAPS   : boolean := true    -- forward to DUT; false speeds up verification runs
   );
 end entity;

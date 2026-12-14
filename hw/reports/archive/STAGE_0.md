@@ -1,6 +1,6 @@
-# STAGE 0 — Workspace / Software-Output Inspection (BLOCKED)
+# STAGE 0 — Historical Workspace / Software-Output Inspection
 
-Status: **STOPPED — software output folder not found. No code written.**
+Status: **HISTORICAL — participant-level files referenced below are not included in this release.**
 
 ## What was requested
 Inspect `[PATH_TO_SOFTWARE_PROJECT]` and report: weights format, scaler, feature order,
@@ -20,7 +20,7 @@ The only software output folder is `ml_project/`, from the prior subject-level M
 | Weights | No MLP weight arrays, no `.h5`/`.pt`/`.npz` weights, no `.mem`, no generated VHDL weight package | Explicit MLP weights needed for ROM |
 | Scaler | Inside the joblib pipeline only (no standalone scaler file) | Standalone scaler required |
 | Threshold | 0.5 used for reporting; only `threshold_analysis.png` exists, no threshold artifact | Calibrated threshold artifact |
-| Labels / IDs | `predictions/final_test_predictions.csv` (19 rows: ID, Class, p_ADHD, predicted, correct, confidence) | Test labels + subject IDs (expected) |
+| Labels / IDs | Subject-level predictions existed in the prior local run; removed from the public working tree | Test labels and participant identifiers are not distributed |
 
 These are different models. `ml_project/` cannot be used as the golden model for the MLP.
 

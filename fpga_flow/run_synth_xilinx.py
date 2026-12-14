@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "fpga_flow")
 BUILD = os.path.join(OUT, "build")
 GHDL_BUILD = os.path.join(ROOT, "hw", "build", "ghdl")
-GHDL = r"C:\tools\bin\ghdl.exe"
+GHDL = shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl")
 TOP = "svc_rbf_infer"
 ARCHES = (("A_L1", 1), ("B_L8", 8))
 
@@ -100,9 +100,14 @@ def main():
         else:
             print(open(r["log"], encoding="utf-8").read()[-1500:])
         results.append(r)
-    json.dump(dict(driver=yosys, family="xc7", top=TOP,
+    summary_results = [
+        {**r, "log": os.path.relpath(r["log"], ROOT),
+         "json": os.path.relpath(r["json"], ROOT)}
+        for r in results
+    ]
+    json.dump(dict(driver=os.path.basename(yosys), family="xc7", top=TOP,
                    note="netlists regenerated with explicit -gN_LANES; originals untouched",
-                   results=results),
+                   results=summary_results),
               open(os.path.join(OUT, "synth_summary.json"), "w"), indent=2)
     if all(r["ok"] for r in results):
         import csv

@@ -7,16 +7,16 @@ EEG ADHD/
 ├── EXPLAIN_TOMORROW/      <-- YOU ARE HERE (simple explanations)
 ├── Dataset/               original EEG CSV (untouched)
 ├── dataset_assessment/    data-quality and readiness reports
-├── ml_project/            ML experiments, final model, plots, test predictions
+├── ml_project/            ML source, final model, aggregate reports and plots
 ├── software_outputs/      deployed model exports + golden_reference.py
 ├── hw/
 │   ├── rtl/               the VHDL hardware design (8 files)
 │   ├── tb/                testbenches
-│   ├── vectors/           test vectors, .mem ROM files, formats.json
+│   ├── vectors/           synthetic edge cases, .mem ROM files, formats.json
 │   ├── tcl/               Vivado scripts (source these from GUI TCL console)
 │   ├── verify/            Python checks that need no Vivado
 │   ├── build/             generated Vivado projects / simulation outputs
-│   ├── reports/           hardware_predictions.csv (and future hardware reports)
+│   ├── reports/           ignored local predictions (and aggregate hardware reports)
 │   └── figures/           generated figures (hardware figures not produced)
 ├── asic/                  ASIC design package built on the verified RTL
 │   ├── ASIC_DESIGN_SPEC.md    ASIC architecture, memories, DFT, physical flow, limits
@@ -44,7 +44,7 @@ python hw\verify\predict.py
 | Command | What it prints |
 |---|---|
 | `rtl_audit.py` | checks VHDL port wiring — expect `PASS` |
-| `rtl_emulator.py` | checks hardware arithmetic on all 2,146 vectors — expect `PASS` |
+| `rtl_emulator.py` | checks hardware arithmetic on 8 bundled synthetic cases — expect `PASS` |
 | `predict.py` | writes `hw\reports\hardware_predictions.csv` |
 
 These need only Python 3 standard library.
@@ -54,7 +54,7 @@ These need only Python 3 standard library.
 From the Vivado GUI TCL console:
 
 ```tcl
-cd "C:/Users/ACER/Downloads/EEG ADHD"
+cd "<repository-root>"
 source hw/tcl/run_archB.tcl    ;# N_LANES = 8, fast version
 source hw/tcl/run_archA.tcl    ;# N_LANES = 1, small version
 ```
@@ -69,7 +69,7 @@ hardware numbers from a broken design.
 | see the golden model | `software_outputs/golden_reference.py` |
 | see the model settings | `software_outputs/formats.json`, `decision_rule.json` |
 | see all trained numbers | `hw/rtl/weights_pkg.vhd` (or `hw/vectors/*.mem`) |
-| see the test vectors | `hw/vectors/test_vectors.txt` |
+| see synthetic verification cases | `hw/vectors/edge_cases.txt` |
 | see the top-level hardware | `hw/rtl/svc_rbf_infer.vhd` |
 | see the state machine | `hw/rtl/controller.vhd` |
 | see the exponential table | `hw/rtl/exp_lut.vhd` |

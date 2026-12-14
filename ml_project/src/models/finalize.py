@@ -119,7 +119,8 @@ json.dump({'project':'eeg_adhd_subject_level','seed':SEED,'model':'SVC_RBF|rich'
           open(os.path.join(M,'config.yaml'),'w'),indent=2)
 json.dump({'python':sys.version,'numpy':np.__version__,'pandas':pd.__version__,
            'dataset_sha256':meta.get('sha256','see config.yaml'),'seed':SEED,
-           'train_ids':sorted(ids['train']|ids['validation']),'test_ids':sorted(ids['test'])},
+           'n_train_validation_subjects':len(ids['train']|ids['validation']),
+           'n_test_subjects':len(ids['test'])},
           open(os.path.join(M,'metadata.json'),'w'),indent=2)
 json.dump({'selected_features':selected,'top_permutation':imp.head(20).to_dict('records')},
           open(os.path.join(M,'explanation.json'),'w'),indent=2,default=str)

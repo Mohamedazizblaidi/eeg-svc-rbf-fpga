@@ -111,13 +111,15 @@ def main():
     assert len(dual) == 60 and len(lut) == 2049
     assert len(sv) == 3600, f"sv.mem has {len(sv)} entries, expected 3600"
 
-    vec_path = os.path.join(VEC, "test_vectors.txt")
+    vec_path = os.path.join(VEC, "edge_cases.txt")
     with open(vec_path, encoding="utf-8") as f:
         lines = [ln.strip() for ln in f if ln.strip() and not ln.startswith("#")]
 
     mismatches = []
     for n, line in enumerate(lines):
         fields = line.split()
+        if len(fields) != 63:
+            raise ValueError(f"{vec_path}:{n + 1}: expected a label, q, bit, and 60 inputs")
         expected_q, expected_bit = int(fields[1]), int(fields[2])
         raw = [int(x) for x in fields[3:]]
         assert len(raw) == 60, f"vector {n}: got {len(raw)} features"
@@ -133,7 +135,7 @@ def main():
     if mismatches:
         print("RTL-EMULATOR: FAIL")
         return 1
-    print("RTL-EMULATOR: PASS -- bit-exact over all vectors")
+    print("RTL-EMULATOR: PASS -- bit-exact over synthetic edge cases")
     return 0
 
 

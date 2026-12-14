@@ -2,6 +2,9 @@
 
 **Research flag, never a diagnosis, not a medical device.**
 
+Historical design record. Participant-derived vectors referenced in this report are not included
+in the current public tree; the current verification flow uses synthetic edge cases.
+
 ## What was done
 
 Synthesizable VHDL-2008 for the streaming SVC-RBF inference core, with a separate optional UART

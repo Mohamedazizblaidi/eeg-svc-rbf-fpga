@@ -2,13 +2,13 @@
 
 **Research flag, never a diagnosis, not a medical device.**
 I cannot run simulations in this session: every shell/terminal process spawn fails with
-`Access is denied (os error 5)` for `pwsh.exe` in cwd `C:\Users\ACER\Downloads\EEG ADHD`.
+`Access is denied (os error 5)` for `pwsh.exe` in cwd `<repository-root>`.
 Therefore **no PASS and no "0 mismatches" is claimed**. Commands for you are at the end.
 
 ## 1. Smoke test written first (as instructed)
 
-`hw/tb/tb_smoke.vhd` — no file I/O. Hard-codes the first vector of `test_vectors.txt`
-(`subj:v10p`, expected decision 16813527, bit 1), resets 5 cycles, sends 60 values with
+`hw/tb/tb_smoke.vhd` — no file I/O. Uses the synthetic all-zero smoke vector
+(expected decision -30735621, bit 0), resets 5 cycles, sends 60 values with
 `in_valid` high 1 ns after each rising edge, `in_last` on feature 59, prints every FSM state
 change plus `in_valid`, `in_ready`, `in_last`, `error_partial`, cycle count, and has a 30,000 ns
 watchdog that reports state/cycle/error_partial and ends with FAILURE. Also asserts no U/X after
@@ -126,10 +126,9 @@ out_valid**, i.e. after check (1) has already executed. The earlier check alone 
 miss a late registered pulse. All timeout/watchdog reports also print `err_count`.
 
 ### Smoke constants generated, never stale
-`hw/python/gen_smoke.py` reads the first vector of `hw/vectors/test_vectors.txt` and writes
-`hw/tb/smoke_consts_pkg.vhd` plus `hw/vectors/smoke_expected.txt`. `sim.py` runs it **before every
-smoke run** (before compilation) and prints `SMOKE GENERATED expected_dec/expected_bit: ...` into
-the log. `tb_smoke.vhd` now uses `work.smoke_consts_pkg.all` and has no hard-coded vector.
+The smoke package now uses a deterministic synthetic all-zero vector. The former generator's
+participant-derived vector is not part of this public release. `tb_smoke.vhd` uses
+`work.smoke_consts_pkg.all`.
 
 ### Quick speed is simulation time only
 `sim.py` records `quick_sim_dt` from `simulate()`, which times only the `xsim` invocation;
@@ -164,8 +163,8 @@ turn a PASS into a FAIL or a FAIL into a PASS.
 ## 6. Exact final commands for YOU (my shell still cannot spawn processes)
 
 ```bat
-cd /d "C:\Users\ACER\Downloads\EEG ADHD"
-set VIVADO_BIN=C:\Xilinx\Vivado\2018.2\bin
+cd /d "<repository-root>"
+set VIVADO_BIN=<Vivado bin directory>
 hw\scripts\check_env.bat
 python hw\scripts\sim.py smoke   > hw\logs\sim_smoke.log 2>&1
 python hw\python\compare.py smoke > hw\logs\compare_smoke.log 2>&1

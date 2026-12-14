@@ -51,11 +51,9 @@ which we call the **golden model**. We found and fixed two real bugs this way:
 1. a self-match produced a kernel of 0 instead of 1 (the `t = 0` case);
 2. the decision accumulator was not reset between subjects, so later answers carried earlier ones.
 
-After the fixes:
-- a software model that mirrors the VHDL exactly matched the golden model on **all 2,146 test
-  vectors**;
-- one complete subject was also verified in a real VHDL simulator before the simulator had to be
-  removed.
+After the fixes, the current public software mirror matches the golden model on **eight bundled
+synthetic edge cases**. Historical full participant-derived simulations passed before the
+release cleanup, but their inputs and individual results are not included.
 
 ## What did we NOT finish?
 
@@ -65,7 +63,8 @@ We do not guess them.
 
 ## One-sentence ending
 
-The research model was copied bit-for-bit into an integer-only hardware design and verified
-against the original on the full vector set; hardware resource numbers remain unmeasured.
+The research model was copied into an integer-only hardware design and checked against the
+original on synthetic edge cases; historical aggregate results are documented, while hardware
+resource numbers remain unmeasured.
 
 Research flag only — never a diagnosis, not a medical device.

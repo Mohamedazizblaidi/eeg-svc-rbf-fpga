@@ -43,16 +43,11 @@ summary['n_ids_gt1'] = int((id_counts > 1).sum())
 idclass = pd.crosstab(ids, df['Class'].fillna('<MISSING>'))
 multi = idclass[(idclass > 0).sum(axis=1) > 1]
 summary['n_ids_with_multiple_classes'] = int(len(multi))
-summary['ids_with_multiple_classes'] = {
-    str(idx): {str(c): int(r[c]) for c in idclass.columns if r[c] > 0}
-    for idx, r in multi.iterrows()
-}
 # rows per (ID,Class)
 grp = df.groupby([ids, df['Class'].fillna('<MISSING>')], dropna=False).size()
 summary['n_unique_id_class_groups'] = int(len(grp))
 # ID prefix pattern
 summary['id_prefix_counts'] = {str(k): int(v) for k,v in ids.str.extract(r'([A-Za-z]+)')[0].value_counts().items()}
-summary['id_sample_first20'] = list(ids.unique()[:20])
 
 # Missingness
 miss = df.isna().sum()

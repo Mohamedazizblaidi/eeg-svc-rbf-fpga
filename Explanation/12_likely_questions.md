@@ -62,13 +62,14 @@ A: The controller signals `error_partial` and discards the vector instead of mak
 ## About the verification
 
 **Q: How do you know the hardware is correct?**
-A: Three checks: a full software mirror of the VHDL matches golden on all 2,146 vectors; one full
-subject was verified in a real VHDL simulator; and a structural audit found no port wiring errors.
+A: The bundled synthetic edge cases match the golden model in the software mirror, and a
+structural audit found no port wiring errors. Historical full participant-derived simulations
+are recorded, but those inputs and per-vector results are not included.
 
 **Q: Did you test all vectors in the real simulator?**
-A: Not after the final fix. The full run was stopped when it exposed the second bug, and Vivado
-was then removed. The full set is covered by the software mirror, and one subject by real
-simulation.
+A: Historical GHDL runs covered the former full vector set for both architectures. The current
+public repository includes only synthetic vectors, so those historical runs cannot be reproduced
+from the bundled inputs.
 
 **Q: What were the bugs?**
 A: (1) An exact self-match produced similarity 0 instead of 65536. (2) The decision accumulator
@@ -79,8 +80,8 @@ A: No. No valid Vivado synthesis completed. Open-source GHDL/Yosys produced roug
 they are not vendor figures and include debug logic.
 
 **Q: What is `hardware_predictions.csv`?**
-A: Predictions from the bit-exact hardware model for all 2,146 vectors. It shows hardware equals
-golden in every row. That is equivalence, **not** classification accuracy.
+A: A local output from the bit-exact hardware model. By default it contains results for synthetic
+edge cases; it is ignored by Git. Agreement means equivalence, **not** classification accuracy.
 
 **Q: Can you produce predictions on new data?**
 A: Yes, with `python hw\verify\predict.py --input <file>`. The file needs 60 raw fixed-point

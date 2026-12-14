@@ -1,4 +1,4 @@
-"""Subject-level stratified 70/15/15 split. Test IDs are frozen and never used for selection."""
+"""Subject-level stratified 70/15/15 split. Test membership is never used for selection."""
 import os, json
 import numpy as np, pandas as pd
 from sklearn.model_selection import train_test_split
@@ -26,8 +26,7 @@ manifest = {
     'grouping': 'ID (also used as groups in StratifiedGroupKFold)',
     'counts': {k:int(len(v)) for k,v in [('train',tr_idx),('validation',va_idx),('test',te_idx)]},
     'class_counts': {},
-    'test_ids': sorted(sub['ID'].iloc[te_idx].tolist()),
-    'notes': 'Test IDs frozen before any model fitting. Never used for selection or tuning.'
+    'notes': 'Test membership is frozen before model fitting and never used for selection or tuning.'
 }
 for name, ids in [('train',tr_idx),('validation',va_idx),('test',te_idx)]:
     manifest['class_counts'][name] = {str(k):int(v) for k,v in sub['Class'].iloc[ids].value_counts().items()}

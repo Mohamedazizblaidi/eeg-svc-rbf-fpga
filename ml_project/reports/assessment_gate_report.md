@@ -1,7 +1,8 @@
-# Mandatory Pre-Flight Gate Report
+# Historical Pre-Training Gate Report
 
 **Date:** 2026-11-22
-**Status:** WORK STOPPED — prerequisites for ML not satisfied with available data
+**Status:** HISTORICAL CHECKPOINT — superseded by the completed model evaluation in
+[`final_report.md`](final_report.md)
 
 ## 1. Inputs read
 
@@ -53,7 +54,7 @@ or deployment. Diagnostic scorecard mean 4.33/10, with three Critical blockers.
 | # | Required action | Can complete with available data? | Reason |
 |---:|---|---|---|
 | 1 | Re-frame to one row per subject with aggregated temporal/spectral features | YES | Local data sufficient |
-| 2 | Obtain source paper / dataset page / protocol; record units, band, sampling rate, reference, preprocessing | **NO** | No documentation file and no dataset link supplied (only `<DATASET_LINK>` placeholder); external lookup forbidden by folder scope |
+| 2 | Obtain source paper / dataset page / protocol; record units, band, sampling rate, reference, preprocessing | **PARTIAL** | A source DOI and high-level protocol details were documented later; signal units, frequency band, reference, and full preprocessing remain unverified |
 | 3 | Use `StratifiedGroupKFold` on `ID`; never random row split | YES | Local data sufficient |
 | 4 | Drop `ID` and row index from features; use `ID` only as group key | YES | Local data sufficient |
 | 5 | Compare against site/device/protocol metadata; sensitivity analyses; seek external cohort | **NO (partial)** | Sensitivity analyses feasible locally; site/device/protocol metadata and external cohort are explicitly marked "Requires new data: Yes" in the assessment |
@@ -61,17 +62,18 @@ or deployment. Diagnostic scorecard mean 4.33/10, with three Critical blockers.
 
 ## 6. Gate decision
 
-The governing instruction is: *"If the verdict is CONDITIONALLY READY, complete every 'must fix
-before ML' action first. If any required action cannot be completed with the available data,
-stop and report it instead of proceeding."*
+At the time of this checkpoint, the governing instruction was: *"If the verdict is CONDITIONALLY
+READY, complete every 'must fix before ML' action first. If any required action cannot be
+completed with the available data, stop and report it instead of proceeding."*
 
 Actions **2** and **5** cannot be completed with the available data. Therefore:
 
-**STOP. No model has been trained. No split, preprocessing, or feature-engineering step has
-been executed. The test set remains untouched. No metric is reported.**
+**At this checkpoint, no model had been trained and no metrics were available.** A subsequent
+authorized workflow trained and evaluated a model; its results are documented in
+[`final_report.md`](final_report.md). This later work did not resolve the missing signal
+documentation or lack of an external validation cohort; those remain limitations.
 
-This is not a contradiction of the assessment — it is the direct application of its own final
-recommendation: "Proceed only ... after the Critical blockers are addressed."
+This gate report is retained as a historical record, not as the current project status.
 
 ## 7. What is required to unblock
 
@@ -83,14 +85,8 @@ recommendation: "Proceed only ... after the Critical blockers are addressed."
    Resolves High blocker #5 (partially; sensitivity analyses can be run locally now).
 3. **Optional but valuable:** external ADHD/control EEG validation cohort and demographics.
 
-## 8. Options for the user
+## 8. Current status
 
-- **A.** Supply the documentation link/file → I resume and execute the full ML workflow under
-  subject-level grouped validation.
-- **B.** Explicitly waive the documentation requirement and authorize a strictly exploratory,
-  subject-level study that reports unknown units and unresolved acquisition confounding as
-  standing limitations (no clinical claims). I would then execute the full workflow.
-- **C.** Switch to a non-ML data-science task (EDA / visualization / insight extraction) on the
-  dataset, which does not require the ML prerequisites.
-
-Awaiting decision. No ML workflow will resume without an explicit new instruction.
+The model has since been trained and evaluated using subject-level grouped validation. See
+[`final_report.md`](final_report.md) for aggregate results and [`README.md`](../../README.md)
+for the remaining scientific and release limitations.

@@ -1,4 +1,7 @@
-# STAGE 1 — Golden fixed-point model and export
+# STAGE 1 â€” Historical Golden Fixed-Point Model and Export
+
+Participant-level vectors, debug outputs and per-person results mentioned in this archived report
+have been removed from the public working tree. Aggregate model and verification results remain.
 
 ## What was done
 Float64 reference extraction and verification; exact decision-rule determination; pure-integer
@@ -7,11 +10,9 @@ fidelity over 121 subjects + 2000 perturbations + edge cases; export of weights 
 formats, test vectors, debug file, FP64 references; storage comparison; reload-only verification.
 
 ## Files
-`software_outputs/` (float_reference.json, float_verification.json, decision_rule.json, formats.json,
-sv_scaled.npy, dual.npy, sv.mem, dual.mem, mean.mem, inv_scale.mem, exp_lut.mem, weights_pkg.vhd,
-test_vectors.txt, fp64_reference_outputs.csv, EXPORT_REPORT.md, EXPORT_REPORT_data.json);
-`hw/vectors/` copies + debug/first20_kernel_debug.txt; `hw/python/golden.py`, `hw/python/stage1.py`,
-`hw/python/measure_ranges.py`; `hw/logs/stage1.log`; `hw/reports/EXPORT_REPORT.md`.
+Aggregate reports and model constants are retained in `software_outputs/` and `hw/vectors/`.
+Participant-level vectors, FP64 per-subject outputs and debug dumps mentioned in the original
+export are not included.
 
 ## How to run
 `python hw/python/stage1.py` from this workspace (re-runnable, recreates its output folders).

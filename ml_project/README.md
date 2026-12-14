@@ -3,8 +3,12 @@
 Reproducible subject-level binary classification (ADHD vs Control) from 19-channel EEG.
 
 **Verdict applied:** `dataset_assessment/` = CONDITIONALLY READY (research only). The mandatory
-pre-flight gate report is at `reports/assessment_gate_report.md`; all its must-fix conditions were
-completed before training (see `dataset_report.md`).
+pre-flight gate report is at `reports/assessment_gate_report.md`; it is a historical checkpoint.
+The model was subsequently trained and evaluated under subject-level grouped validation (see
+`dataset_report.md` and `reports/final_report.md`).
+
+Participant-level intermediate data, split files, test predictions, and individual explanation
+tables are generated locally and ignored by Git. They are intentionally not part of this release.
 
 ## Key results
 
@@ -32,7 +36,6 @@ python src/models/repeated_selection_cv.py
 python src/models/finalize.py
 python src/explainability/explain.py
 python src/visualization/model_figures.py
-python src/inference/predict.py --input data/interim/inference_sample_raw_eeg.csv
 ```
 
 ## Inference
@@ -42,8 +45,9 @@ python src/inference/predict.py --input <raw_eeg_for_one_subject.csv>
 python src/inference/predict.py --input <subject_features.csv> --mode features
 ```
 
-Input for `--mode raw`: a CSV containing the 19 channel columns (T3/T4/T5/T6 aliases accepted as
-T7/T8/P7/P8) for one subject, ≥64 samples. Output: JSON with class and P(ADHD).
+Input for `--mode raw`: a locally supplied CSV containing the 19 channel columns (T3/T4/T5/T6
+aliases accepted as T7/T8/P7/P8) for one subject, ≥64 samples. Output: JSON with class and
+P(ADHD). Do not commit the input or resulting individual prediction.
 
 ## Layout
 
@@ -54,7 +58,7 @@ T7/T8/P7/P8) for one subject, ≥64 samples. Output: JSON with class and P(ADHD)
 - `experiments/` — benchmark, nested tuning, repeated CV, learning/validation curves, logs
 - `figures/` — dataset, distributions, correlations, models, evaluation, explainability
 - `reports/` — `dataset_report.md`, `model_comparison.md`, `final_report.md`, tables
-- `predictions/` — final test predictions
+- `predictions/` — ignored local test predictions
 
 ## Documentation
 

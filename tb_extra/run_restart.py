@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "software_outputs"))
 from golden_reference import GoldenSVC  # noqa: E402
 from rtl_emulator import load_mem  # noqa: E402
 
-GHDL = r"C:\tools\bin\ghdl.exe"
+GHDL = shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl")
 WORK = os.path.join(ROOT, "tb_extra", "restart_work")
 RTL = os.path.join(ROOT, "hw", "rtl")
 VEC = os.path.join(ROOT, "hw", "vectors")
@@ -24,14 +24,16 @@ golden = GoldenSVC(fmt, mean, inv, SV, dual, fmt["intercept_q"], fmt["threshold_
 
 
 def main():
-    ids = set(__import__("pandas").read_csv(
-        os.path.join(ROOT, "ml_project", "data", "splits", "train_subjects.csv"), dtype=str)["ID"])
     raws = []
-    for ln in open(os.path.join(VEC, "test_vectors.txt"), encoding="utf-8"):
-        if ln.startswith("subj:"):
-            p = ln.split()
-            if p[0].split(":", 1)[1] in ids:
-                raws.append([int(x) for x in p[3:]])
+    edge_path = os.path.join(VEC, "edge_cases.txt")
+    with open(edge_path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            fields = line.split()
+            if not fields or fields[0].startswith("#"):
+                continue
+            if len(fields) != 63:
+                raise ValueError(f"{edge_path}:{lineno}: expected a label, q, bit, and 60 inputs")
+            raws.append([int(x) for x in fields[3:]])
     raws = raws[:10]
     with open(os.path.join(WORK, "restart_vectors.txt"), "w", encoding="utf-8") as f:
         for raw in raws:
@@ -58,7 +60,7 @@ def main():
     st = open(sp, encoding="utf-8").read().strip() if os.path.exists(sp) else "NO_STATUS"
     print("RESTART STATUS:", st, "rc=", r.returncode)
     json.dump(dict(status=st, rc=r.returncode, vectors=len(raws),
-                   log=os.path.join(WORK, "restart_ghdl.log")),
+                   log=os.path.relpath(os.path.join(WORK, "restart_ghdl.log"), ROOT)),
               open(os.path.join(ROOT, "tb_extra", "restart_summary.json"), "w"), indent=2)
     return 0 if st.startswith("PASS") else 1
 

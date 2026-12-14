@@ -4,6 +4,9 @@ These diagrams show every major step of the project, from the raw EEG file to th
 honest verification statement. If your Markdown viewer supports Mermaid, they render directly.
 Plain-text descriptions are included underneath each one.
 
+This is a historical project-flow diagram. Participant-level vectors and per-person outputs
+shown in the original workflow are not included in the public release.
+
 ---
 
 ## Diagram 1 — The entire project, phase by phase
@@ -47,7 +50,7 @@ flowchart TD
         E2["Integer golden model<br/>golden_reference.py"]
         E3["Export constants<br/>mean, inv_scale, sv, dual,<br/>exp_lut .mem files"]
         E4["Generate weights_pkg.vhd<br/>2049-entry LUT + 60 SVs"]
-        E5["Generate test_vectors.txt<br/>2,146 vectors with golden outputs"]
+        E5["Participant-derived local vectors<br/>not distributed"]
         E1 --> E2 --> E3 --> E4 --> E5
     end
 
@@ -69,7 +72,7 @@ flowchart TD
         V2["BUG 1 found<br/>t=0 kernel was 0, should be 65536"]
         V3["Fix 1<br/>frac=0 bypass + greater-or-equal boundary"]
         V4["Vector 0 proven in real simulator<br/>K34=65536, acc=47549148<br/>got 16813527 / 1 MATCH"]
-        V5["Full 2146-vector run<br/>MISMATCH at vector 704<br/>545200186 vs 9758984"]
+        V5["Historical full-vector run<br/>exposed an accumulator bug<br/>individual values omitted"]
         V6["BUG 2 found<br/>accumulator never cleared<br/>carried 703 previous sums"]
         V7["Fix 2<br/>add clr to coef_mac<br/>clear at start of each vector"]
         V1 --> V2 --> V3 --> V4 --> V5 --> V6 --> V7
@@ -84,9 +87,9 @@ flowchart TD
 
     subgraph P7["PHASE 7 - Completion without Vivado"]
         Z1["Software RTL emulator<br/>mirrors VHDL operation by operation"]
-        Z2["2146 of 2146 vectors<br/>0 mismatches, PASS"]
+        Z2["8 bundled synthetic edge cases<br/>0 mismatches, PASS"]
         Z3["Static port audit<br/>7 entities, 6 instantiations, PASS"]
-        Z4["Hardware-model predictions<br/>hardware_predictions.csv<br/>2146 agreements with golden"]
+        Z4["Local hardware-model predictions<br/>synthetic inputs by default<br/>output ignored by Git"]
         Z5["Documentation<br/>HARDWARE_VERIFICATION.md<br/>EXPLAIN_TOMORROW folder"]
         Z6["Final honest claim<br/>arithmetic verified, hardware unmeasured<br/>research flag only"]
         Z1 --> Z2
@@ -125,8 +128,8 @@ flowchart TD
    accumulator); prove vector 0 bit-exact in the real simulator.
 6. Vivado is removed after the SSD degrades; the full post-fix HDL run and synthesis never
    complete, so no hardware figures exist.
-7. Finish with a software RTL emulator (2,146/2,146 PASS), a static port audit (PASS), hardware
-   predictions (2,146 agreements), and documentation with an honest final claim.
+7. Finish with a software RTL emulator (8 synthetic cases PASS), a static port audit (PASS), and
+   aggregate documentation. Historical participant-level outputs are not distributed.
 
 ---
 

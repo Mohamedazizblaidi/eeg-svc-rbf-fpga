@@ -15,7 +15,7 @@ Say it at the start and, if there is time, at the end.
 | "The chip uses X LUTs / Y DSPs" | No valid synthesis ever completed | "Hardware figures are not measured yet." |
 | "It runs at X MHz / reaches X Fmax" | Same reason; 100 MHz is a design target only | "100 MHz is the target clock, not a proven result." |
 | "It uses X watts" | No power report exists | "Power was not measured." |
-| "The FPGA is 100% accurate" | Confusing equivalence with accuracy | "It matches the software model exactly on the test vectors." |
+| "The FPGA is 100% accurate" | Confusing equivalence with accuracy | "The bundled synthetic cases match the golden model; aggregate ML accuracy is reported separately." |
 | "This detects ADHD" | No clinical validation, wide confidence intervals | "It reproduces a research classifier's output." |
 | "The model works well" without the interval | Test balanced accuracy 0.739 has CI [0.518, 0.917] | Quote the value **and** the interval, then say it is not conclusive. |
 | "The earlier synthesis results prove it fits" | That synthesis ran on a core that still had bug 1 | "That result is invalid and was discarded." |
@@ -32,13 +32,15 @@ Say it at the start and, if there is time, at the end.
   from the file alone.
 - The dataset assessment rated it **CONDITIONALLY READY for subject-level research only** and
   **NOT READY for clinical use**.
+- Learned support-vector parameters are retained to keep the hardware model runnable; they are
+  transformed training data, and no privacy-preserving training guarantee is claimed.
 
 ## Engineering limits (from the hardware work)
 
 - The core takes 60 already-extracted features. It does not process raw EEG.
 - Only inference is implemented. No training on the chip.
-- Full post-fix HDL simulation of all 2,146 vectors was completed with GHDL for both architectures
-  (both passed), after the Vivado/XSim run had been interrupted.
+- Historical post-fix HDL simulation of 2,146 participant-derived vectors passed with GHDL for both
+  architectures. Those vectors are not included; the current public baseline is synthetic.
 - Vivado synthesis, implementation, and timing closure were not completed after Vivado was removed.
   Open-source estimates exist, but they are not vendor numbers.
 

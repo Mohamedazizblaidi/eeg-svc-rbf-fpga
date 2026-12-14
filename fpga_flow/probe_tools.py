@@ -22,7 +22,7 @@ def run(exe, args):
 
 def main():
     exe = {
-        "ghdl": r"C:\tools\bin\ghdl.exe",
+        "ghdl": shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl"),
         "yosys": shutil.which("yowasp-yosys"),
         "nextpnr-xilinx": shutil.which("nextpnr-xilinx"),
         "nextpnr-ice40": shutil.which("nextpnr-ice40"),

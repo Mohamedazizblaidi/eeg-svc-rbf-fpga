@@ -9,4 +9,4 @@ NuSVC target=20 chosen_nu=0.0030 achieved_SV=28
 NuSVC target=15 chosen_nu=0.0030 achieved_SV=28
 ELIGIBLE VARIANTS after frozen rule: 4
 ELIGIBLE: nusvc_budget_50,svdrop_50,features_40,features_30
-RESULTS: C:\Users\ACER\Downloads\EEG ADHD\experiments\pruning\results.csv
+RESULTS: experiments\pruning\results.csv

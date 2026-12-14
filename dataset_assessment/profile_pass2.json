@@ -1,23 +1,6 @@
 {
   "n_id_blocks_in_file": 120,
   "n_unique_ids": 121,
-  "first_appearance_ids": [
-    "v10p",
-    "v12p",
-    "v14p",
-    "v15p",
-    "v173",
-    "v18p",
-    "v19p",
-    "v1p",
-    "v20p",
-    "v21p",
-    "v22p",
-    "v24p",
-    "v25p",
-    "v27p",
-    "v28p"
-  ],
   "n_class_blocks": 1,
   "per_id_unique_frows_stats": {
     "min": 7983.0,

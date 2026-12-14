@@ -65,10 +65,10 @@ saturated to the declared signed two's-complement width. No floats in the infere
  }
 }
 
-## Fidelity (all 121 subjects + 2000 perturbations + edge cases)
+## Historical fidelity (participant-derived inputs not distributed)
 Vectors=2146. max|decision error|=0.023604, mean|error|=0.005849,
-decision flips=0. Edge cases include zeros, ±saturation, 20 nearest-boundary subjects and
-v206/v151.
+decision flips=0. The historical evaluation included participant-derived vectors and perturbations.
+The individual inputs and results are not included in this release.
 
 ## Classification (19 held-out test subjects only; bootstrap 95% CI)
 float64: AUROC=0.7333 CI [0.47777777777777775, 0.9359374999999998],

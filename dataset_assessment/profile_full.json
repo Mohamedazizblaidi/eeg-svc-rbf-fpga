@@ -67,33 +67,10 @@
   "n_ids_single_row": 0,
   "n_ids_gt1": 121,
   "n_ids_with_multiple_classes": 0,
-  "ids_with_multiple_classes": {},
   "n_unique_id_class_groups": 121,
   "id_prefix_counts": {
     "v": 2166383
   },
-  "id_sample_first20": [
-    "v10p",
-    "v12p",
-    "v14p",
-    "v15p",
-    "v173",
-    "v18p",
-    "v19p",
-    "v1p",
-    "v20p",
-    "v21p",
-    "v22p",
-    "v24p",
-    "v25p",
-    "v27p",
-    "v28p",
-    "v29p",
-    "v30p",
-    "v31p",
-    "v32p",
-    "v33p"
-  ],
   "missing_per_col": {
     "Fp1": 0,
     "Fp2": 0,

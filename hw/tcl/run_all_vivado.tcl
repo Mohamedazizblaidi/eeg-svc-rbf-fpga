@@ -1,5 +1,4 @@
-# Master flow -- source this from the VIVADO TCL CONSOLE (no PC terminal).
-#   cd "C:/Users/ACER/Downloads/EEG ADHD"
+# Master flow -- source this from the repository root in the VIVADO TCL CONSOLE.
 #   source hw/tcl/run_all_vivado.tcl
 # Optional overrides BEFORE sourcing:
 #   set N_LANES 1       ;# Architecture A

@@ -8,5 +8,5 @@ FLOAT VS FIXED (decision values in real units, fixed = q / 2**24)
   TEST fixed: AUC=0.744444 CI=[0.48888888888888893, 0.9444444444444444] BAcc=0.738889 CI=[0.5178273809523809, 0.9166666666666667]
 
 CONFIGS EVALUATED (train+validation only): 89
-RESULTS: C:\Users\ACER\Downloads\EEG ADHD\experiments\float_vs_fixed\results.csv
-PAPER TABLE: C:\Users\ACER\Downloads\EEG ADHD\experiments\float_vs_fixed\paper_table.md
+RESULTS: experiments\float_vs_fixed\results.csv
+PAPER TABLE: experiments\float_vs_fixed\paper_table.md

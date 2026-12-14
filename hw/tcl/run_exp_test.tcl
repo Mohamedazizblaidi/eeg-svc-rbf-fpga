@@ -1,6 +1,6 @@
 # run_exp_test.tcl -- isolate exp_lut at t=0
-cd "C:/Users/ACER/Downloads/EEG ADHD"
-set ROOT [pwd]; set HW [file join $ROOT hw]
+set ROOT [file normalize [file join [file dirname [info script]] ../..]]
+set HW [file join $ROOT hw]
 set PROJ [file join $HW build vivado_explut]
 proc say {m} { puts "EXP-FLOW: $m" }
 catch { close_sim }; catch { close_project }

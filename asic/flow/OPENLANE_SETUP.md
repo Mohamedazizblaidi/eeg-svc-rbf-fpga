@@ -61,7 +61,7 @@ checking `openlane --help` and the config generated for your version.
 
 The ASIC top is VHDL (`asic/rtl/adhd_svc_asic.vhd`). GHDL must analyse the
 core first, then synthesise the wrapper to Verilog. From the project root
-mounted in WSL (e.g. `/mnt/c/Users/ACER/Downloads/EEG ADHD`):
+mounted in WSL (e.g. `<WSL path to repository>`):
 
 ```bash
 cd "asic"

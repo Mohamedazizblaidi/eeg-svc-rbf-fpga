@@ -39,7 +39,7 @@ def parse_line(line, lineno):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--input", default=os.path.join(VEC, "test_vectors.txt"))
+    ap.add_argument("--input", default=os.path.join(VEC, "edge_cases.txt"))
     ap.add_argument("--output", default=os.path.join(ROOT, "hw", "reports", "hardware_predictions.csv"))
     args = ap.parse_args()
 

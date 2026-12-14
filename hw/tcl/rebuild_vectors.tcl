@@ -1,11 +1,10 @@
-# rebuild_vectors.tcl -- regenerate numeric tb_input.txt from test_vectors.txt
-# test_vectors.txt = "# header", then: <id> <decision_q> <bit> <60 raw inputs>
-# tb_input.txt     = <decision_q> <bit> <60 raw inputs>   (id + header stripped)
+# rebuild_vectors.tcl -- regenerate numeric tb_input.txt from synthetic edge cases
+# edge_cases.txt = "# header", then: <name> <decision_q> <bit> <60 raw inputs>
+# tb_input.txt   = <decision_q> <bit> <60 raw inputs>   (name + header stripped)
 # 01_simulate.tcl auto-counts lines into N_VECTORS_G, so no other edit needed.
-cd "C:/Users/ACER/Downloads/EEG ADHD"
-set ROOT [pwd]
+set ROOT [file normalize [file join [file dirname [info script]] ../..]]
 set HW  [file join $ROOT hw]
-set SRC [file join $HW vectors test_vectors.txt]
+set SRC [file join $HW vectors edge_cases.txt]
 set DST [file join $HW vectors tb_input.txt]
 
 set fin  [open $SRC r]

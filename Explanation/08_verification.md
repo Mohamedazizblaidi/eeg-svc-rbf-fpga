@@ -7,11 +7,12 @@ We call that Python model the **golden model** (`software_outputs/golden_referen
 
 ## What passed
 
-### 1. Full-set software emulation — PASS
+### 1. Bundled synthetic edge cases — PASS
 
 `hw/verify/rtl_emulator.py` is a Python program that copies the VHDL datapath operation by
 operation: same bit widths, same shifts, same clamps, and both bug fixes. It is **not** the golden
-model — it is a stand-in for the hardware.
+model — it is a stand-in for the hardware. The public release includes synthetic edge cases only;
+participant-level vectors have been removed.
 
 Run:
 ```bat
@@ -20,23 +21,17 @@ python hw\verify\rtl_emulator.py
 
 Result:
 ```
-RTL-EMULATOR: vectors=2146 mismatches=0
-RTL-EMULATOR: PASS -- bit-exact over all vectors
+RTL-EMULATOR: vectors=8 mismatches=0
+RTL-EMULATOR: PASS -- bit-exact over synthetic edge cases
 ```
 
-Meaning: for all 2,146 vectors, the hardware model's decision value and bit match golden exactly.
+Meaning: for all 8 bundled synthetic cases, the hardware model's decision value and bit match
+golden exactly.
 
-### 2. Real HDL simulation of one full subject — PASS
+### 2. Historical HDL simulation of a participant-derived vector
 
-Before Vivado had to be removed, we ran one complete subject on Architecture B in the real
-simulator:
-```
-K34=65536                       (the bug-1 fix, visible in the full datapath)
-FINISH coef_acc=47549148        (golden: 47549148)
-PROBE RESULT got=16813527/'1'   (golden: 16813527/'1')
-```
-
-Meaning: the VHDL itself, not just a Python copy, produced the right answer for a complete vector.
+An earlier real-simulator run passed on an individual participant-derived vector. The input and
+prediction are intentionally omitted from this public release.
 
 ### 3. Static structure audit — PASS
 
@@ -50,8 +45,8 @@ Meaning: no wiring mistakes were introduced by the bug fixes.
 
 ## What did NOT pass / was not completed
 
-- The original Vivado/XSim 2,146-vector run was stopped when it exposed bug 2. That gap has since
-  been closed with **GHDL**: both architectures passed all 2,146 vectors in a real VHDL simulator.
+- Historical GHDL runs passed both architectures over the pre-cleanup participant-derived vector
+  set. Those vectors are not included in this release.
 - **No Vivado synthesis was ever completed.** The earlier `synth_1` attempt ran on a core that still
   had bug 1, so it is invalid and must not be cited. Open-source GHDL+Yosys synthesis did complete,
   but its numbers are estimates, not vendor figures.
@@ -61,8 +56,8 @@ Meaning: no wiring mistakes were introduced by the bug fixes.
 
 | Statement | True? |
 |---|---|
-| The hardware arithmetic matches golden on all 2,146 vectors (software model) | Yes |
-| Every vector verified in a real VHDL simulator for both architectures (GHDL) | Yes — `PASS 2146 0 0` for A and B |
+| The public emulator matches golden on all 8 bundled synthetic cases | Yes |
+| Historical participant-derived vector set passed in GHDL for both architectures | Yes; inputs and per-vector results are not distributed |
 | The VHDL files have correct port connections | Yes |
 | We have measured Vivado LUT / DSP / MHz / power numbers | **No** — only rough open-source estimates |
 | We have a board bitstream | **No** |

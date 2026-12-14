@@ -47,6 +47,10 @@ bit = 1  if  decision_value > threshold
 The hardware keeps the raw score and the bit. The raw score is useful for research (for example,
 checking borderline subjects), but it is still not a probability or a diagnosis.
 
+The retained support-vector values are transformed training data used as model parameters. Their
+privacy and redistribution status has not been independently established; see the release note in
+the root README.
+
 ## How well does it work? (from `ml_project/reports/final_report.md`)
 
 | Evaluation | Balanced accuracy | ROC-AUC |

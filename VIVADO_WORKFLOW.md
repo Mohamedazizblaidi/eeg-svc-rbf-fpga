@@ -18,10 +18,10 @@ with a flow that runs **entirely from the Vivado TCL console** inside the Vivado
 - Old STAGE logs were moved to `hw/reports/archive/` (kept only for traceability)
 
 ### Kept and used
-- `Dataset/`, `dataset_assessment/`, `ml_project/`, `software_outputs/` (software side, untouched)
+- `Dataset/`, `dataset_assessment/`, `ml_project/`, `software_outputs/` (software source and aggregate reports)
 - `hw/rtl/` (synthesizable VHDL-2008 core + generated `weights_pkg.vhd`)
 - `hw/tb/` (self-checking testbenches, including the main vector-based one)
-- `hw/vectors/` (`test_vectors.txt`, `tb_input.txt`, `.mem` files, `formats.json`)
+- `hw/vectors/` (synthetic edge cases, generated `tb_input.txt`, `.mem` files, `formats.json`)
 - `hw/tcl/` — **new TCL flow**
 - `hw/build/`, `hw/reports/`, `hw/figures/` — generated outputs
 
@@ -29,7 +29,7 @@ with a flow that runs **entirely from the Vivado TCL console** inside the Vivado
 
 ## 1. Prerequisites
 
-1. Vivado **2018.2** installed at `C:\Xilinx\Vivado\2018.2\bin`.
+1. Vivado **2018.2** installed; set `VIVADO_BIN` to its `bin` directory.
 2. Python 3 with `numpy`, `pandas`, `matplotlib` on PATH (used **only** by `make_figures.py`,
    called automatically from TCL in step 4 — you never type a Python command).
 3. Launch **Vivado GUI** (double-click the Vivado icon). No PowerShell/CMD is needed after this.
@@ -42,7 +42,7 @@ In Vivado: menu **Window → TCL Console** (bottom of the window).
 
 Set the working directory (type into the TCL console, one line at a time):
 ```tcl
-cd "C:/Users/ACER/Downloads/EEG ADHD"
+cd "<repository-root>"
 ```
 Use forward slashes. Verify with `pwd`.
 
@@ -80,8 +80,8 @@ The master script executes, in order:
 Expected console output includes:
 ```
 VIVADO-FLOW: ===== FULL VIVADO FLOW : N_LANES=8 =====
-SIMULATION STATUS: PASS 2146 0 0
-VIVADO-FLOW: bit-exact simulation PASS over 2146 vectors
+SIMULATION STATUS: PASS 8 0 0
+VIVADO-FLOW: bit-exact simulation PASS over 8 synthetic vectors
 VIVADO-FLOW: ===== FLOW COMPLETE : N_LANES=8 =====
 ```
 
@@ -93,13 +93,13 @@ error and stops. Do not continue to synthesis until it passes.
 ## 4. Verify the software-equivalence artifacts
 
 After the simulation step:
-- `hw/build/sim_status.txt` — e.g. `PASS 2146 0 0` (vectors, mismatches, framing errors)
-- `hw/build/sim_out.txt` — one line per vector: `vecN <decision_q> <bit> <60 zeros>`
+- `hw/build/sim_status.txt` — e.g. `PASS 8 0 0` (vectors, mismatches, framing errors)
+- `hw/build/sim_out.txt` — one line per synthetic vector: `vecN <decision_q> <bit> <60 inputs>`
 - Vivado simulation console messages: `VECTORS=... MISMATCHES=0 LATENCY_MIN/MEAN/MAX=...`
 
-The testbench compares the RTL decision value and bit against the golden expectations in
-`hw/vectors/test_vectors.txt`, so `PASS` means bit-exact equivalence with the Python golden model
-for all 2,146 vectors.
+The Tcl flow rebuilds `tb_input.txt` from `hw/vectors/edge_cases.txt`. `PASS` means bit-exact
+equivalence with the Python golden model on those bundled synthetic vectors. Historical
+participant-derived vectors are not included.
 
 ---
 

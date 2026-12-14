@@ -71,9 +71,11 @@ research model exactly, but that does not make it a clinical tool.
 
 | Thing | Do we have it? |
 |---|---|
-| Bit-exact hardware simulation, all 2,146 vectors, both architectures | ✅ Yes |
+| Bundled synthetic emulator checks, 8 cases | ✅ Yes |
+| Historical GHDL run, 2,146 participant-derived vectors, both architectures | ✅ Passed; inputs are not included |
 | Rough open-source resource estimates | ✅ Yes |
 | Vivado LUT / DSP / BRAM / Fmax / power numbers | ❌ No |
+| Current public GHDL rerun in this cleanup | ❌ No — GHDL was unavailable |
 | Bitstream / real-board test | ❌ No |
 | Clinical validation | ❌ No |
 | Research flag | ✅ Yes — and only that |

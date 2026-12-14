@@ -11,7 +11,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "tb_extra", "ghdl_work")
 VSET = os.path.join(ROOT, "tb_extra", "vectors")
-GHDL = r"C:\tools\bin\ghdl.exe"
+GHDL = shutil.which("ghdl") or os.environ.get("GHDL_PATH", "ghdl")
 RTL = os.path.join(ROOT, "hw", "rtl")
 TB = os.path.join(ROOT, "hw", "tb")
 RTL_FILES = ["weights_pkg.vhd", "coef_mac.vhd", "controller.vhd", "exp_lut.vhd",
@@ -72,7 +72,7 @@ end architecture;
     stp = os.path.join(WORK, status)
     st = open(stp, encoding="utf-8").read().strip() if os.path.exists(stp) else "NO_STATUS"
     return dict(set=setname, lanes=lanes, vectors=n, status=st, rc=r.returncode,
-                log=lp, stop=stop)
+                log=os.path.relpath(lp, ROOT), stop=stop)
 
 
 def main():
